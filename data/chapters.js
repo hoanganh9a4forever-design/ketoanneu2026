@@ -3,29 +3,38 @@ window.CORE_CHAPTERS = [
     id: 'ch3',
     code: 'Ch 3',
     examPart: 'Part III.1 (20đ)',
+    syllabusRef: 'CLO 3.1–3.5 · Textbook: BE2, 3; E1, 7; P4A · Slide ch03.pdf (81 tr.)',
     title: 'The Accounting Information System (AIS)',
-    subtitle: 'Debit/Credit Rules · General Journal · T-Accounts (Posting) · Trial Balance',
-    overview: 'Chương 3 là nền tảng để bạn không bao giờ ghi ngược bên Nợ/Có và ăn trọn 20 điểm vẽ T-accounts + lập Trial Balance ở Part III.',
+    subtitle: '9-Step Accounting Cycle · Debit/Credit Rules · General Journal · T-Accounts · Trial Balance',
+    overview: 'Chương 3 là nền tảng để bạn không bao giờ ghi ngược bên Nợ/Có và ăn trọn 20 điểm vẽ T-accounts + lập Trial Balance ở Part III. Bản slide full còn nhấn mạnh trọn bộ 9 bước của Accounting Cycle.',
     concepts: [
       {
-        en: 'Basic & Expanded Accounting Equation',
+        en: 'Basic & Expanded Accounting Equation + DEAD CLIC',
         vi: 'Phương trình kế toán cơ bản & mở rộng. Mọi bút toán đều phải giữ cân bằng tổng Nợ (Debit) = tổng Có (Credit).',
         details: [
           'Basic: Assets = Liabilities + Stockholders’ Equity',
           'Expanded: Assets = Liabilities + Common Stock + Retained Earnings + Revenues − Expenses − Dividends',
-          'Mẹo nhớ quy tắc tăng/giảm (DEAD CLIC):',
           '• Tăng bên Debit (Nợ): Dividends, Expenses, Assets (và Contra-Revenue như Sales Returns, Sales Discounts).',
           '• Tăng bên Credit (Có): Liabilities, Income/Revenues, Common Stock / Retained Earnings (và Contra-Asset như Accumulated Depreciation, Allowance for Doubtful Accounts).'
         ]
       },
       {
-        en: 'Journal, Ledger, Posting & Trial Balance',
-        vi: '4 bước cốt lõi của quy trình ghi sổ (Recording Process) — hay xuất hiện ngay trong dòng CLO Part III.',
+        en: 'Journal, Ledger, Posting & Trial Balance (CLO 3.3–3.4)',
+        vi: '4 bước cốt lõi của quy trình ghi sổ (Recording Process):',
         details: [
           'General Journal (Nhật ký chung): Book of original entry — ghi nghiệp vụ theo thứ tự thời gian (chronological order), thấy trọn vẹn ảnh hưởng 2 bên Nợ/Có.',
           'General Ledger (Sổ cái / T-accounts): Tập hợp tất cả các tài khoản để theo dõi số dư tích lũy của từng tài khoản riêng lẻ.',
           'Posting (Chuyển sổ): Chuyển số tiền từ Journal vào đúng bên Debit/Credit của từng T-account tương ứng.',
-          'Trial Balance (Bảng cân đối thử): Liệt kê tất cả tài khoản cùng số dư cuối kỳ để chứng minh Total Debits = Total Credits (lưu ý: không phát hiện được lỗi bỏ sót nghiệp vụ hoặc ghi nhầm tên tài khoản).'
+          'Trial Balance (Bảng cân đối thử): Chứng minh Total Debits = Total Credits. Lưu ý giới hạn: Trial Balance KHÔNG phát hiện được lỗi bỏ sót nghiệp vụ, post trùng 2 lần, ghi nhầm tên tài khoản hoặc sai số tiền giống nhau cả 2 bên.'
+        ]
+      },
+      {
+        en: 'The 9 Required Steps in the Accounting Cycle (Slide ch03 & ch04)',
+        vi: 'Trọn bộ 9 bước của chu trình kế toán:',
+        details: [
+          '1. Analyze business transactions → 2. Journalize → 3. Post to ledger accounts → 4. Prepare a Trial Balance.',
+          '5. Journalize & post Adjusting Entries (Deferrals/Accruals) → 6. Prepare an Adjusted Trial Balance → 7. Prepare Financial Statements.',
+          '8. Journalize & post Closing Entries → 9. Prepare a Post-Closing Trial Balance.'
         ]
       }
     ],
@@ -38,7 +47,7 @@ window.CORE_CHAPTERS = [
       {
         name: 'Ending Balance of a T-Account (Số dư cuối kỳ chữ T)',
         expr: 'Ending Balance = | Total Debit Side − Total Credit Side | (nằm ở bên có tổng lớn hơn)',
-        note: 'Luôn kiểm tra: Tài khoản loại Assets/Expenses thường dư Debit; Liabilities/Equity/Revenue thường dư Credit.'
+        note: 'Assets/Expenses thường dư Debit; Liabilities/Equity/Revenue thường dư Credit.'
       }
     ],
     steps: [
@@ -48,15 +57,15 @@ window.CORE_CHAPTERS = [
       },
       {
         title: 'Bước 2: Post lần lượt từng bút toán từ Part II sang T-accounts',
-        desc: 'Đọc từng dòng Journal ở Part II: dòng nào ghi Debit → chép vào cột trái (Dr) của tài khoản đó kèm ngày (ví dụ Nov. 8); dòng nào ghi Credit → chép vào cột phải (Cr).'
+        desc: 'Đọc từng dòng Journal ở Part II: dòng nào ghi Debit → chép vào cột trái (Dr) kèm ngày (ví dụ Nov. 8); dòng nào ghi Credit → chép vào cột phải (Cr).'
       },
       {
         title: 'Bước 3: Cộng tổng 2 bên & tính Ending Balance cho từng tài khoản',
-        desc: 'Lấy tổng lớn trừ tổng nhỏ, ghi số dư cuối kỳ ở bên lớn hơn. Nếu 2 bên bằng nhau (như Accounts Receivable sau khi thu đủ tiền) thì số dư = $0.'
+        desc: 'Lấy tổng lớn trừ tổng nhỏ, ghi số dư cuối kỳ ở bên lớn hơn. Nếu 2 bên bằng nhau thì số dư = $0.'
       },
       {
-        title: 'Bước 4: Lập Trial Balance theo đúng thứ tự tài khoản chuẩn',
-        desc: 'Thứ tự chuẩn: Assets (Cash, AR, Inventory...) → Liabilities (AP...) → Stockholders’ Equity (Common Stock...) → Revenues (Sales Revenue, Sales Returns & Allowances, Sales Discounts) → Expenses (COGS...).'
+        title: 'Bước 4: Lập Trial Balance theo đúng thứ tự chuẩn',
+        desc: 'Assets → Liabilities → Stockholders’ Equity → Revenues & Contra-Revenues → Expenses (COGS...).'
       }
     ],
     terms: [
@@ -67,8 +76,8 @@ window.CORE_CHAPTERS = [
       },
       {
         en: 'Selected Beginning Balances (Bẫy số dư đầu kỳ không cân)',
-        vi: 'Đề NEU Part II/III thường chỉ trích 2 số dư đầu kỳ (ví dụ Cash $450k, Common Stock $980k) nên khi cộng Trial Balance tổng Dr ≠ tổng Cr đúng bằng phần chênh lệch đầu kỳ ($530k).',
-        tip: 'Cách tự kiểm tra không bị sai sót: kiểm tra riêng các phát sinh trong tháng (Net Debit changes == Net Credit changes). Nếu khớp tuyệt đối nghĩa là bạn post đúng 100%!',
+        vi: 'Đề NEU Part II/III thường chỉ trích 2 số dư đầu kỳ (ví dụ Cash $450k, Common Stock $980k) nên tổng Trial Balance lệch đúng bằng chênh lệch đầu kỳ ($530k).',
+        tip: 'Kiểm tra riêng tổng phát sinh trong tháng (Net Debit changes == Net Credit changes). Nếu khớp tuyệt đối nghĩa là bạn post đúng 100%!',
         isTrap: true
       }
     ]
@@ -77,13 +86,14 @@ window.CORE_CHAPTERS = [
     id: 'ch4',
     code: 'Ch 4',
     examPart: 'Part I (20đ) + Part II Closing',
-    title: 'Accrual Accounting: Adjusting & Closing Entries',
-    subtitle: 'Deferrals (Prepaid & Unearned) · Accruals (Revenue & Expense) · Closing Entries',
-    overview: 'Chương 4 chiếm trọn Part I (20đ) với 5 bút toán điều chỉnh VÀ phần Closing Entries ở cuối Part II. Nắm chắc 4 nhóm Adjusting Entries là ăn chắc 20 điểm đầu tiên!',
+    syllabusRef: 'CLO 1.5, 3.4, 3.5 · Textbook: BE2, 3; E2, 8; P3A · Slide ch04.pdf (104 tr.)',
+    title: 'Accrual Accounting: Adjusting, Closing & Worksheet',
+    subtitle: 'Deferrals & Accruals · Closing Entries · Post-Closing TB · Appendix 4A Worksheet · IFRS',
+    overview: 'Chương 4 chiếm trọn Part I (20đ) với 5 bút toán điều chỉnh VÀ phần Closing Entries ở cuối Part II. Bản slide full (104 trang) bổ sung thêm Post-Closing Trial Balance, Keeping an Eye on Cash, Appendix 4A (10-Column Worksheet) và so sánh GAAP vs IFRS.',
     concepts: [
       {
-        en: 'Accrual Basis vs. Cash Basis Accounting',
-        vi: 'Kế toán dồn tích (Accrual — chuẩn GAAP) ghi nhận doanh thu khi đã thực hiện nghĩa vụ (Revenue Recognition) và chi phí khi phát sinh để tạo doanh thu (Expense Recognition / Matching), KHÔNG phụ thuộc lúc thu/chi tiền mặt.',
+        en: 'Accrual Basis vs. Cash Basis & Periodicity Assumption (CLO 1.5)',
+        vi: 'Kế toán dồn tích (Accrual — chuẩn GAAP & IFRS) chia vòng đời DN thành các kỳ nhân tạo (Periodicity Assumption), ghi nhận doanh thu khi thực hiện nghĩa vụ (Revenue Recognition) và chi phí khi phát sinh (Expense Recognition / Matching).',
         details: [
           'Adjusting Entries KHÔNG BAO GIỜ chứa tài khoản Cash!',
           'Mỗi bút toán điều chỉnh luôn gồm 1 tài khoản Income Statement (Revenue/Expense) và 1 tài khoản Balance Sheet (Asset/Liability).'
@@ -93,20 +103,30 @@ window.CORE_CHAPTERS = [
         en: '4 Types of Adjusting Entries (4 Dạng Bút Toán Điều Chỉnh)',
         vi: 'Mọi câu trong Part I đều rơi vào đúng 4 dạng này:',
         details: [
-          '1. Prepaid Expenses (Chi phí trả trước — Insurance, Rent, Supplies, Depreciation): Dr. Expense / Cr. Asset (hoặc Cr. Accumulated Depreciation).',
-          '2. Unearned Revenues (Doanh thu nhận trước — Unearned Rent/Service): Dr. Unearned Revenue (Liability ↓) / Cr. Revenue (Revenue ↑).',
-          '3. Accrued Revenues (Doanh thu dồn tích chưa xuất hóa đơn / lãi phải thu): Dr. Receivable (AR / Interest Receivable) / Cr. Revenue (Service / Interest Revenue).',
-          '4. Accrued Expenses (Chi phí phát sinh chưa trả — Salaries, Utilities, Interest): Dr. Expense / Cr. Payable (Salaries Payable / Interest Payable / Accounts Payable).'
+          '1. Prepaid Expenses (Insurance, Rent, Supplies, Depreciation): Dr. Expense / Cr. Asset (hoặc Cr. Accumulated Depreciation).',
+          '2. Unearned Revenues (Unearned Rent/Service): Dr. Unearned Revenue (Liability ↓) / Cr. Revenue (Revenue ↑).',
+          '3. Accrued Revenues (chưa xuất hóa đơn / lãi phải thu): Dr. Receivable / Cr. Revenue.',
+          '4. Accrued Expenses (Salaries, Utilities, Interest chưa trả): Dr. Expense / Cr. Payable.'
         ]
       },
       {
-        en: 'Closing Entries (Bút toán khóa sổ cuối kỳ — qua Income Summary)',
-        vi: 'Chỉ khóa các tài khoản tạm thời (Temporary Accounts: Revenues, Contra-Revenues, Expenses, COGS, Dividends) về 0 để chuyển sang Retained Earnings. KHÔNG khóa Permanent Accounts (Cash, AR, Inventory, AP, Common Stock...).',
+        en: 'Closing Entries & Post-Closing Trial Balance (Slide 4-75 → 4-92)',
+        vi: 'Chỉ khóa Temporary Accounts (Revenues, Contra-Revenues, Expenses, COGS, Dividends) về 0 qua Income Summary; giữ nguyên Permanent Accounts (Assets, Liabilities, Common Stock, Retained Earnings).',
         details: [
-          'Bước 1: Đóng các tài khoản dư Credit (Sales Revenue) → Dr. Sales Revenue / Cr. Income Summary.',
-          'Bước 2: Đóng các tài khoản dư Debit (Sales Returns & Allowances, Sales Discounts, COGS, Operating Expenses) → Dr. Income Summary / Cr. từng tài khoản đó.',
-          'Bước 3: Đóng Income Summary sang Retained Earnings → Nếu lời (Net Income): Dr. Income Summary / Cr. Retained Earnings; nếu lỗ: ghi ngược lại.',
-          'Bước 4 (nếu có): Đóng Dividends → Dr. Retained Earnings / Cr. Dividends.'
+          'Bước 1: Dr. Sales Revenue / Cr. Income Summary.',
+          'Bước 2: Dr. Income Summary / Cr. Contra-Revenues & Expenses (Sales R&A, Sales Discounts, COGS...).',
+          'Bước 3: Đóng Income Summary sang Retained Earnings (Lời → Dr. Income Summary / Cr. Retained Earnings).',
+          'Bước 4 (nếu có): Dr. Retained Earnings / Cr. Dividends.',
+          'Post-Closing Trial Balance: Chỉ liệt kê các Permanent Accounts mang sang kỳ sau (mọi Temporary Accounts đều = $0).'
+        ]
+      },
+      {
+        en: 'Appendix 4A: 10-Column Worksheet & A Look at IFRS',
+        vi: 'Nội dung mở rộng từ slide full ch04.pdf (trang 93–103):',
+        details: [
+          'Worksheet là bảng nháp nhiều cột (Unadjusted TB → Adjustments → Adjusted TB → Income Statement → Balance Sheet); KHÔNG phải sổ nhật ký hay sổ cái chính thức.',
+          'Keeping an Eye on Cash: Net Income (accrual) thường khác Net Cash Provided by Operating Activities (cash basis) do các khoản điều chỉnh dồn tích & trả trước.',
+          'GAAP vs IFRS: Cả hai đều bắt buộc dùng Accrual Basis và Periodicity. Khác biệt: IFRS cho phép đánh giá lại (Revaluation) Land/Buildings theo Fair Value và gộp Gains vào Income, Losses vào Expenses (GAAP tách riêng).'
         ]
       }
     ],
@@ -114,22 +134,22 @@ window.CORE_CHAPTERS = [
       {
         name: 'Supplies Used (Vật tư đã sử dụng)',
         expr: 'Supplies Expense = Beginning Supplies + Purchases − Ending Supplies on hand',
-        note: 'Bẫy cực phổ biến: Đề cho "still on hand" là số TỒN CUỐI KỲ, phải lấy tổng có trừ tồn cuối mới ra phần đã dùng!'
+        note: 'Bẫy cực phổ biến: "still on hand" là tồn cuối kỳ, phải trừ ngược!'
       },
       {
         name: 'Accrued Interest (Lãi dồn tích trên Note / Bond)',
         expr: 'Interest = Face Value (Principal) × Annual Interest Rate × (Months elapsed / 12)',
-        note: 'Lãi suất trong đề LUÔN là lãi suất năm (annual rate), nhớ nhân số tháng (hoặc ngày/360) trong kỳ điều chỉnh.'
+        note: 'Lãi suất trong đề LUÔN là lãi suất năm (annual rate).'
       },
       {
         name: 'Prepaid / Unearned Allocation (Phân bổ trả trước)',
         expr: 'Adjustment Amount = Total Prepaid (or Unearned) × (Months in THIS period / Total months covered)',
-        note: 'Kiểm tra kỹ kỳ lập báo cáo của đề là MONTHLY (1 tháng) hay ANNUALLY (cả năm)!'
+        note: 'Kiểm tra kỹ kỳ lập báo cáo là MONTHLY (1 tháng) hay ANNUALLY (cả năm)!'
       },
       {
         name: 'Accrued Salaries (Lương dồn tích cuối tuần)',
         expr: 'Accrued Salaries = Daily Payroll × Number of unpaid workdays up to period-end',
-        note: 'Ví dụ: trả lương thứ 6 cho tuần 5 ngày (T2–T6), ngày cuối tháng rơi vào thứ 4 → tính 3 ngày (T2, T3, T4).'
+        note: 'Ví dụ: trả lương thứ 6 (tuần 5 ngày T2–T6), cuối tháng là thứ 4 → tính 3 ngày (T2, T3, T4).'
       }
     ],
     steps: [
@@ -139,30 +159,30 @@ window.CORE_CHAPTERS = [
       },
       {
         title: 'Bước 2: Phân loại từng ý vào đúng 1 trong 4 nhóm (Prepaid / Unearned / Accrued Rev / Accrued Exp)',
-        desc: 'Đọc từ khóa: "expired / used / on hand / depreciates" → Prepaid; "paid in advance / unearned" → Unearned; "completed but not yet billed" → Accrued Rev; "earned but unpaid / incurred not paid / accrued" → Accrued Exp.'
+        desc: '"expired / used / on hand / depreciates" → Prepaid; "paid in advance / unearned" → Unearned; "completed not yet billed" → Accrued Rev; "earned but unpaid / accrued" → Accrued Exp.'
       },
       {
-        title: 'Bước 3: Tính đúng số tiền của KỲ HIỆN TẠI và định khoản 1 dòng IS + 1 dòng BS',
-        desc: 'Kiểm tra lại: không có Cash trong Adjusting Entries; với Depreciation luôn Cr. Accumulated Depreciation—[Asset] chứ KHÔNG Cr. trực tiếp vào Equipment/Building.'
+        title: 'Bước 3: Tính đúng số tiền của KỲ HIỆN TẠI và kiểm tra 1 IS + 1 BS (không Cash)',
+        desc: 'Với Depreciation luôn Cr. Accumulated Depreciation—[Asset] chứ KHÔNG Cr. trực tiếp vào Equipment/Building.'
       }
     ],
     terms: [
       {
-        en: 'Monthly vs. Annually + "Appropriate adjusting entries had been recorded in previous months"',
-        vi: 'Báo cáo theo tháng và các tháng trước đã điều chỉnh rồi → CHỈ tính chi phí/doanh thu của DUY NHẤT 1 tháng hiện tại.',
-        tip: 'Ví dụ Mock Exam (Danny Co.): 2-year insurance $5,400 mua ngày 1/4 → tháng 7 chỉ tính $5,400 ÷ 24 = $225 (không phải × 4 tháng!).',
+        en: 'Monthly vs. Annually + "previously adjusted"',
+        vi: 'Báo cáo theo tháng và các tháng trước đã điều chỉnh → CHỈ tính chi phí/doanh thu của DUY NHẤT 1 tháng hiện tại.',
+        tip: 'Ví dụ Mock Exam (Danny Co.): 2-year insurance $5,400 mua 1/4 → tháng 7 chỉ tính $5,400 ÷ 24 = $225.',
         isTrap: true
       },
       {
-        en: 'Supplies "on hand" vs. "used / expired"',
-        vi: '"On hand" = còn lại cuối kỳ (Ending Balance); "expired / used" = phần đã tiêu hao (Expense).',
-        tip: 'Nếu đề cho "Insurance expired during the year $7,000" → ghi thẳng $7,000. Nếu đề cho "$420 still on hand" → phải trừ ngược: (Đầu kỳ + Mua) − $420.',
+        en: '"On hand / Unexpired" vs. "Used / Expired"',
+        vi: '"On hand / Unexpired" = còn lại cuối kỳ (Ending Asset); "Expired / Used" = phần đã tiêu hao (Expense).',
+        tip: 'Gặp "expired $7,000" → ghi thẳng $7,000. Gặp "$420 on hand" → trừ ngược (Đầu kỳ + Mua) − $420.',
         isTrap: true
       },
       {
         en: 'Incurred and properly recorded in the previous period',
-        vi: 'Chi phí đã phát sinh & ghi nhận ở kỳ trước, kỳ này chỉ chi tiền trả nợ → KHÔNG phải Expense kỳ này!',
-        tip: 'Ghi Dr. Accounts Payable (hoặc Operating Expenses Payable) / Cr. Cash. Vì không phải Expense nên KHÔNG đưa vào Closing Entries!',
+        vi: 'Chi phí đã ghi nhận ở kỳ trước, kỳ này chỉ chi tiền trả nợ → KHÔNG phải Expense kỳ này!',
+        tip: 'Ghi Dr. Accounts Payable (hoặc Operating Expenses Payable) / Cr. Cash → KHÔNG đưa vào Closing Entries!',
         isTrap: true
       }
     ]
@@ -171,97 +191,107 @@ window.CORE_CHAPTERS = [
     id: 'ch5',
     code: 'Ch 5',
     examPart: 'Part II (20đ)',
-    title: 'Merchandising Operations (Perpetual System)',
-    subtitle: 'Purchases · Freight-In · Returns & Discounts · Sales (2 Entries) · Multi-Step IS',
-    overview: 'Part II (20đ) luôn cho 10–11 giao dịch của công ty thương mại dùng hệ thống kiểm kê thường xuyên (Perpetual Inventory System) + Closing Entries. Học thuộc đúng 8 mẫu bút toán bên dưới là làm trong 15 phút không sai 1 đồng!',
+    syllabusRef: 'CLO 4.1–4.5 · Textbook: BE3, 7; E2, 6; P3A · Slide ch05.pdf (86 tr.)',
+    title: 'Merchandising Operations & Multi-Step Income Statement',
+    subtitle: 'Perpetual System · Multi-Step IS · Quality of Earnings (CLO 4.5) · Appendix 5A Periodic · IFRS',
+    overview: 'Part II (20đ) luôn cho 10–11 giao dịch công ty thương mại dùng Perpetual Inventory System + Closing Entries. Bản slide full (86 trang) bổ sung thêm Quality of Earnings (CLO 4.5), Gross Profit Rate & Profit Margin, và Appendix 5A so sánh bút toán Periodic vs. Perpetual.',
     concepts: [
       {
-        en: 'Buyer’s Entries — Perpetual System (Bên Mua hàng)',
-        vi: 'Trong Perpetual System, MỌI biến động liên quan đến giá trị hàng mua (mua hàng, phí vận chuyển mua, trả lại hàng mua, chiết khấu mua hàng) đều hạch toán THẲNG vào tài khoản Inventory!',
+        en: 'Buyer’s Entries — Perpetual System (Bên Mua hàng — LO 2)',
+        vi: 'Trong Perpetual System, MỌI biến động liên quan hàng mua đều hạch toán THẲNG vào tài khoản Inventory:',
         details: [
-          '1. Mua hàng (Purchase): Dr. Inventory / Cr. Accounts Payable (hoặc Cash).',
+          '1. Mua hàng: Dr. Inventory / Cr. Accounts Payable (hoặc Cash).',
           '2. Phí vận chuyển hàng mua (Freight-in / FOB Shipping Point): Dr. Inventory / Cr. Cash.',
-          '3. Trả lại hàng mua (Purchase Return/Allowance): Dr. Accounts Payable (hoặc Cash nếu mua tiền mặt) / Cr. Inventory.',
-          '4. Thanh toán trong hạn chiết khấu (Purchase Discount, ví dụ 1/10, n/30): Dr. Accounts Payable (số nợ còn lại sau trả hàng) / Cr. Inventory (tiền chiết khấu) + Cr. Cash (tiền thực trả).'
+          '3. Trả lại hàng mua (Purchase Return/Allowance): Dr. Accounts Payable (hoặc Cash) / Cr. Inventory.',
+          '4. Thanh toán trong hạn chiết khấu (1/10, n/30): Dr. Accounts Payable / Cr. Inventory (tiền chiết khấu) + Cr. Cash.'
         ]
       },
       {
-        en: 'Seller’s Entries — Perpetual System (Bên Bán hàng — LUÔN 2 BÚT TOÁN!)',
-        vi: 'Khi BÁN hàng hoặc KHÁCH TRẢ LẠI hàng trong Perpetual System, BẮT BUỘC phải ghi 2 bút toán song song: (a) Giá bán (Selling Price) và (b) Giá vốn (Cost).',
+        en: 'Seller’s Entries — Perpetual System (LUÔN 2 BÚT TOÁN! — LO 3)',
+        vi: 'Khi BÁN hàng hoặc KHÁCH TRẢ LẠI hàng trong Perpetual System, BẮT BUỘC ghi 2 bút toán song song:',
         details: [
-          '1. Bán hàng: (a) Dr. Accounts Receivable (hoặc Cash) / Cr. Sales Revenue [giá bán]; (b) Dr. Cost of Goods Sold / Cr. Inventory [giá vốn].',
-          '2. Khách trả hàng (Credit Memo / Sales Return): (a) Dr. Sales Returns and Allowances / Cr. Accounts Receivable (hoặc Cash) [giá bán]; (b) Dr. Inventory / Cr. Cost of Goods Sold [giá vốn].',
-          '3. Thu tiền trong hạn chiết khấu (Sales Discount): Dr. Cash (tiền thực thu) + Dr. Sales Discounts (tiền chiết khấu) / Cr. Accounts Receivable (số nợ còn lại sau trả hàng).',
-          'Lưu ý: Sales Returns & Allowances và Sales Discounts là Contra-Revenue (số dư Debit), KHÔNG ghi giảm trực tiếp vào Sales Revenue.'
+          '1. Bán hàng: (a) Dr. AR (hoặc Cash) / Cr. Sales Revenue [giá bán]; (b) Dr. COGS / Cr. Inventory [giá vốn].',
+          '2. Khách trả hàng (Credit Memo): (a) Dr. Sales Returns & Allowances / Cr. AR (hoặc Cash) [giá bán]; (b) Dr. Inventory / Cr. COGS [giá vốn].',
+          '3. Thu tiền trong hạn chiết khấu: Dr. Cash + Dr. Sales Discounts / Cr. Accounts Receivable.'
         ]
       },
       {
-        en: 'Multiple-Step Income Statement (Báo cáo KQKD nhiều bước)',
-        vi: 'Gồm 3 mốc quan trọng: Net Sales → Gross Profit → Income from Operations → Net Income.',
+        en: 'Multi-Step IS & Quality of Earnings Ratio (CLO 4.3 & 4.5 — Slide 5-59 → 5-67)',
+        vi: 'Các chỉ tiêu phân tích khả năng sinh lời và chất lượng lợi nhuận (có trong Final Exam CLO 4.5!):',
         details: [
-          'Net Sales = Sales Revenue − Sales Returns and Allowances − Sales Discounts',
-          'Gross Profit = Net Sales − Cost of Goods Sold',
-          'Income from Operations = Gross Profit − Operating Expenses',
-          'Net Income = Income from Operations + Other Revenues/Gains − Other Expenses/Losses − Income Tax'
+          'Multiple-Step IS: Net Sales − COGS = Gross Profit − Operating Expenses = Income from Operations +/− Non-operating Items − Tax = Net Income.',
+          'Gross Profit Rate = Gross Profit ÷ Net Sales (đo biên độ giá bán vượt giá vốn).',
+          'Profit Margin = Net Income ÷ Net Sales (đo phần trăm mỗi đồng doanh thu thành lợi nhuận ròng).',
+          'Quality of Earnings Ratio = Cash Provided by Operating Activities ÷ Net Income: Nếu < 1 → dấu hiệu kế toán "aggressive" (đẩy sớm ghi nhận lợi nhuận); nếu > 1 → kế toán thận trọng (conservative).'
+        ]
+      },
+      {
+        en: 'Appendix 5A: Periodic System Entries & GAAP vs. IFRS (Slide 5-68 → 5-85)',
+        vi: 'So sánh nhanh Perpetual vs. Periodic (khi nào đề hỏi Periodic):',
+        details: [
+          'Bên mua (Periodic): Dùng tài khoản riêng: Dr. Purchases; Dr. Freight-in; Cr. Purchase Returns & Allowances; Cr. Purchase Discounts (KHÔNG ghi thẳng vào Inventory!).',
+          'Bên bán (Periodic): Chỉ ghi 1 bút toán doanh thu (KHÔNG ghi Dr. COGS / Cr. Inventory lúc bán hay lúc khách trả hàng — cuối kỳ mới kiểm kê tính COGS 1 lần).',
+          'GAAP vs. IFRS: GAAP thường phân loại chi phí theo chức năng (by function: Admin, Distribution, Manufacturing) và có Single-step/Multi-step IS; IFRS cho phép chọn theo bản chất (by nature: Salaries, Depreciation, Utilities) hoặc chức năng.'
         ]
       }
     ],
     formulas: [
       {
-        name: 'Net Sales & Gross Profit',
-        expr: 'Net Sales = Sales Revenue − Sales Returns & Allowances − Sales Discounts\nGross Profit = Net Sales − Cost of Goods Sold',
-        note: 'Gross Profit Rate = Gross Profit ÷ Net Sales; Profit Margin = Net Income ÷ Net Sales.'
+        name: 'Net Sales, Gross Profit & Profitability Ratios',
+        expr: 'Net Sales = Sales Revenue − Sales Returns & Allowances − Sales Discounts\nGross Profit = Net Sales − COGS\nGross Profit Rate = Gross Profit ÷ Net Sales\nProfit Margin = Net Income ÷ Net Sales',
+        note: 'Cả Gross Profit Rate và Profit Margin đều lấy mẫu số là Net Sales!'
       },
       {
-        name: 'Discount Base after Returns (Cơ sở tính chiết khấu)',
+        name: 'Quality of Earnings Ratio (CLO 4.5)',
+        expr: 'Quality of Earnings = Cash Provided by Operating Activities ÷ Net Income',
+        note: '< 1: aggressive accounting; > 1: conservative accounting.'
+      },
+      {
+        name: 'Discount Base after Returns',
         expr: 'Discount = (Original Invoice − Returns/Allowances) × Discount %',
-        note: 'QUY TẮC VÀNG: Luôn trừ hàng trả lại TRƯỚC khi nhân % chiết khấu! KHÔNG tính chiết khấu trên Freight-in.'
+        note: 'Luôn trừ hàng trả lại TRƯỚC khi nhân % chiết khấu! KHÔNG tính chiết khấu trên Freight-in.'
       },
       {
-        name: 'Periodic COGS Formula (Công thức COGS kiểm kê định kỳ — Ch 5 LO5)',
-        expr: 'Net Purchases = Purchases − Purchase Returns & Allowances − Purchase Discounts\nCost of Goods Purchased = Net Purchases + Freight-in\nCOGS = Beginning Inventory + Cost of Goods Purchased − Ending Inventory',
-        note: 'Liên kết trực tiếp sang Chương 6!'
+        name: 'Periodic COGS Formula (LO 5 — DO IT! 5)',
+        expr: 'Cost of Goods Purchased = Purchases − Purchase R&A − Purchase Discounts + Freight-In\nCOGS = Beginning Inventory + Cost of Goods Purchased − Ending Inventory',
+        note: 'Ví dụ slide 5-58 (Aerosmith): 18,000 + (162,500 − 5,200 − 3,400 + 6,100) − 20,000 = $158,000.'
       }
     ],
     steps: [
       {
         title: 'Bước 1: Xác định mình đang là BUYER (Mua) hay SELLER (Bán)',
-        desc: '"Purchased / Paid supplier / Received credit from supplier" → Buyer (tác động thẳng vào Inventory). "Sold / Issued credit memo to customer / Received from customer" → Seller (nhớ 2 bút toán + tài khoản Contra-Revenue).'
+        desc: '"Purchased / Paid supplier / Received credit from supplier" → Buyer (ghi thẳng vào Inventory). "Sold / Issued credit memo / Received from customer" → Seller (nhớ 2 bút toán + Contra-Revenue).'
       },
       {
-        title: 'Bước 2: Kiểm tra ngày thanh toán so với Credit Terms (ví dụ 2/10, n/30)',
-        desc: 'Đếm số ngày = Ngày trả − Ngày hóa đơn. Nếu ≤ 10 ngày → ĐƯỢC hưởng chiết khấu! Nếu > 10 ngày → KHÔNG chiết khấu (trả/thu nguyên số nợ).'
+        title: 'Bước 2: Đếm số ngày thanh toán so với Credit Terms (1/10, n/30)',
+        desc: 'Số ngày = Ngày trả − Ngày hóa đơn. Nếu ≤ 10 ngày → được chiết khấu; > 10 ngày → KHÔNG chiết khấu.'
       },
       {
-        title: 'Bước 3: Kiểm tra xem trước ngày thanh toán có Return (trả hàng) không',
-        desc: 'Ví dụ: Nov 20 bán $20,000 (1/10, n/30), Nov 25 khách trả $3,500 → nợ còn $16,500. Nov 30 (sau đúng 10 ngày) khách trả → chiết khấu = 1% × $16,500 = $165 (KHÔNG nhân $20,000!).'
-      },
-      {
-        title: 'Bước 4: Viết 3 bút toán Closing Entries cuối tháng',
-        desc: 'Cộng tổng Sales Revenue (Cr), tổng Sales Returns + Sales Discounts + COGS (Dr) → khóa vào Income Summary → kết chuyển Net Income vào Retained Earnings.'
+        title: 'Bước 3: Kiểm tra Returns trước ngày thanh toán & viết 3 bút toán Closing Entries',
+        desc: 'Luôn trừ hàng trả lại khỏi hóa đơn gốc trước khi tính chiết khấu; cuối kỳ đóng Sales Revenue, Sales R&A, Sales Discounts và COGS qua Income Summary.'
       }
     ],
     terms: [
       {
         en: 'Credit Terms: 1/10, n/30 (hoặc 2/10, n/30; 4/10, n/30)',
-        vi: 'Được giảm 1% nếu thanh toán trong vòng 10 ngày kể từ ngày hóa đơn; nếu không thì trả đủ (net) trong vòng 30 ngày.',
-        tip: 'Ngày 20 + 10 ngày = ngày 30 → thanh toán đúng ngày 30 VẪN ĐƯỢC hưởng chiết khấu!'
+        vi: 'Giảm 1% nếu trả trong 10 ngày (tính cả ngày thứ 10!); quá hạn trả đủ trong 30 ngày.',
+        tip: 'Ngày 20 + 10 = ngày 30 → thanh toán ngày 30 VẪN ĐƯỢC chiết khấu!'
       },
       {
-        en: 'Issued a credit memo to customer vs. Received credit from supplier',
-        vi: '"Issued a credit memo to [Customer]" = Mình là người bán chấp nhận hàng khách trả lại (Sales Returns & Allowances + nhập lại Inventory). "Received credit from [Supplier]" = Mình là người mua trả hàng cho NCC (Dr. AP / Cr. Inventory).',
-        tip: 'Cẩn thận chiều mũi tên: "credit memo" giảm Accounts Receivable của khách hàng!',
+        en: 'Issued a credit memo to [Customer] vs. Received credit from [Supplier]',
+        vi: '"Issued credit memo" = khách trả hàng cho mình (Seller: 2 bút toán). "Received credit from supplier" = mình trả hàng cho NCC (Buyer: Dr. AP / Cr. Inventory).',
+        tip: 'Rất dễ nhầm chiều nếu đọc lướt chữ "credit"!',
         isTrap: true
       },
       {
         en: 'FOB Shipping Point vs. FOB Destination',
-        vi: 'FOB Shipping Point: Người MUA chịu phí vận chuyển (Dr. Inventory / Cr. Cash). FOB Destination: Người BÁN chịu phí vận chuyển (Dr. Freight-Out / Delivery Expense / Cr. Cash).',
-        tip: 'Freight-in (người mua chịu) cộng vào giá trị Inventory; Freight-out (người bán chịu) là Operating Expense!'
+        vi: 'FOB Shipping Point: Người MUA chịu phí vận chuyển (Dr. Inventory / Cr. Cash). FOB Destination: Người BÁN chịu phí (Dr. Freight-Out / Cr. Cash).',
+        tip: 'Freight-in vào Inventory; Freight-out là Operating Expense!'
       },
       {
         en: 'Cash Refund to Customer vs. Cash Refund from Supplier',
-        vi: 'Trả tiền mặt lại cho khách (Dec 29 Maldives): Dr. Sales Returns & Allowances / Cr. Cash (và Dr. Inventory / Cr. COGS). Nhận tiền mặt hoàn lại từ NCC (Dec 15 Maldives): Dr. Cash / Cr. Inventory.',
-        tip: 'Đọc kỹ "cash purchase" hay "on account" để chọn Cash hay Accounts Payable/Receivable!',
+        vi: 'Hoàn tiền mặt cho khách (Dec 29 Maldives): Dr. Sales R&A / Cr. Cash (+ Dr. Inventory / Cr. COGS). Nhận tiền hoàn từ NCC (Dec 15): Dr. Cash / Cr. Inventory.',
+        tip: 'Chú ý "cash purchase / cash customer" để chọn Cash thay vì AP/AR!',
         isTrap: true
       }
     ]
@@ -270,81 +300,87 @@ window.CORE_CHAPTERS = [
     id: 'ch6',
     code: 'Ch 6',
     examPart: 'Part III.2 (10đ)',
-    title: 'Reporting & Analyzing Inventory (Periodic FIFO, LIFO, Avg)',
-    subtitle: 'Cost of Goods Available for Sale · FIFO (LISH) · LIFO (FISH) · Weighted-Average',
-    overview: 'Part III.2 (10đ) là câu "cho điểm" nhanh nhất đề thi nếu bạn nắm vững quy tắc LISH (FIFO) và FISH (LIFO) dưới hệ thống Periodic Inventory System!',
+    syllabusRef: 'CLO 4.4, 5.1–5.4 · Textbook: E5, 7; P5A · Slide ch06.pdf (69 tr.)',
+    title: 'Reporting & Analyzing Inventory (FIFO, LIFO, Avg, Errors)',
+    subtitle: 'Periodic FIFO/LIFO/Avg · LIFO Reserve · Appendix 6A Perpetual · Appendix 6B Inventory Errors · IFRS',
+    overview: 'Part III.2 (10đ) tập trung vào Periodic FIFO & LIFO (LISH / FISH) và Prove COGS. Bản slide full (69 trang) bổ sung thêm LIFO Reserve, Inventory Turnover, Appendix 6A (Perpetual FIFO/LIFO/Moving-Average), Appendix 6B (Inventory Errors 2 năm tự triệt tiêu) và IFRS cấm LIFO.',
     concepts: [
       {
-        en: 'Periodic Inventory System — Tính 1 lần vào cuối kỳ',
-        vi: 'Trong hệ thống Periodic (kiểm kê định kỳ), bạn KHÔNG cần quan tâm ngày bán (Sale date) diễn ra giữa các lần mua! Chỉ cần gom TỔNG hàng có sẵn để bán (Beginning + tất cả Purchases) và TỔNG số lượng đã bán trong cả kỳ.',
+        en: 'Periodic Inventory Cost Flow: FIFO (LISH), LIFO (FISH), Average-Cost',
+        vi: 'Trong Periodic System, chỉ tính gộp 1 lần cuối kỳ từ tổng hàng có sẵn (Beginning + tất cả Purchases):',
         details: [
-          'Bước quan trọng nhất: Tính Units Available for Sale, Cost of Goods Available for Sale (COGAS), và Ending Inventory Units = Units Available − Units Sold.',
-          'FIFO (First-In, First-Out): Hàng mua TRƯỚC bán TRƯỚC → Hàng tồn cuối kỳ là những lô mua MUỘN NHẤT (LISH: Last-In, Still-Here).',
-          'LIFO (Last-In, First-Out): Hàng mua SAU bán TRƯỚC → Hàng tồn cuối kỳ là những lô mua SỚM NHẤT (FISH: First-In, Still-Here).',
-          'Average-Cost (Bình quân gia quyền — bổ sung phòng đề đổi): Tính đơn giá bình quân = COGAS ÷ Total Units Available, rồi nhân với Ending Units và Units Sold.'
+          'FIFO (LISH — Last-In, Still-Here): Ending Inventory lấy các lô MỚI NHẤT (từ dưới lên); COGS lấy các lô CŨ NHẤT (từ trên xuống).',
+          'LIFO (FISH — First-In, Still-Here): Ending Inventory lấy các lô CŨ NHẤT (từ trên xuống); COGS lấy các lô MỚI NHẤT (từ dưới lên).',
+          'Average-Cost: Tính đơn giá bình quân = COGAS ÷ Total Units Available rồi nhân Ending Units và Sold Units.',
+          'Khi giá nhập TĂNG dần: FIFO cho Ending Inventory CAO NHẤT → COGS THẤP NHẤT → Net Income CAO NHẤT; LIFO cho COGS CAO NHẤT → tiết kiệm thuế nhất.'
         ]
       },
       {
-        en: 'Financial Effects in Periods of Rising Prices (Lạm phát / Giá tăng)',
-        vi: 'Khi giá nhập tăng dần theo thời gian:',
+        en: 'Inventory Ownership, LCM, Ratios & LIFO Reserve (Slide 6-45 → 6-52)',
+        vi: 'Các nguyên tắc xác định tồn kho và phân tích trong slide full:',
         details: [
-          'FIFO cho Ending Inventory CAO NHẤT → COGS THẤP NHẤT → Net Income CAO NHẤT (thuế cao hơn).',
-          'LIFO cho Ending Inventory THẤP NHẤT → COGS CAO NHẤT → Net Income THẤP NHẤT (tiết kiệm thuế nhất).',
-          'Average-Cost luôn nằm CHÍNH GIỮA FIFO và LIFO.'
+          'Goods in transit: FOB Shipping Point thuộc người MUA; FOB Destination thuộc người BÁN. Consigned goods (hàng ký gửi) vẫn thuộc CHỦ HÀNG (consignor), không tính vào kho của đại lý bán hộ.',
+          'Lower-of-Cost-or-Market (LCM): Chọn min(Cost, Market) cho từng mặt hàng theo nguyên tắc thận trọng (Conservatism).',
+          'LIFO Reserve = FIFO Inventory − LIFO Inventory → Công ty dùng LIFO phải thuyết minh LIFO Reserve để nhà phân tích quy đổi: FIFO Inventory = LIFO Inventory + LIFO Reserve.'
+        ]
+      },
+      {
+        en: 'Appendix 6A (Perpetual Cost Flow) & Appendix 6B (Inventory Errors) + IFRS',
+        vi: 'Các phụ lục mới trong slide full ch06.pdf (trang 53–68):',
+        details: [
+          'Appendix 6A (Perpetual): Tính lại giá vốn ngay tại MỖI NGÀY BÁN! Lưu ý: FIFO cho cùng kết quả ở cả Perpetual và Periodic; còn LIFO và Moving-Average sẽ khác nhau giữa Perpetual và Periodic.',
+          'Appendix 6B (Inventory Errors — Slide 6-58 → 6-62): Nếu Ending Inventory năm 1 bị ghi THẤP (Understated $3,000) → COGS năm 1 CAO (+$3,000) → Net Income năm 1 THẤP (−$3,000), Assets & Equity cuối năm 1 THẤP (−$3,000). Sang năm 2 (vì End Inv năm 1 = Beg Inv năm 2), Net Income năm 2 sẽ bị ghi CAO (+$3,000) → Tổng lợi nhuận 2 năm TỰ TRIỆT TIÊU (Errors Cancel)!',
+          'GAAP vs. IFRS: **IFRS CẤM DÙNG LIFO** (chỉ cho phép FIFO, Average-Cost, Specific Identification)! Ngoài ra, Market trong LCM theo IFRS là Net Realizable Value (NRV), còn GAAP là Replacement Cost.'
         ]
       }
     ],
     formulas: [
       {
-        name: 'Cost of Goods Available for Sale (COGAS)',
-        expr: 'COGAS = Σ (Units of each layer × Unit Cost)',
-        note: 'Gồm Beginning Inventory + tất cả các lô Purchases trong kỳ.'
+        name: 'COGAS, Ending Units & COGS',
+        expr: 'COGAS = Σ (Units × Unit Cost)\nEnding Inventory Units = Total Units Available − Total Units Sold\nCOGS = COGAS − Ending Inventory ($)',
+        note: 'Luôn kiểm tra chéo (Prove COGS) bằng cách cộng trực tiếp các lớp hàng đã bán!'
       },
       {
-        name: 'Ending Inventory Units & COGS Relationship',
-        expr: 'Ending Inventory Units = Total Units Available − Total Units Sold\nCost of Goods Sold (COGS) = COGAS − Ending Inventory ($)',
-        note: 'Luôn kiểm tra chéo (Prove COGS) bằng cách cộng trực tiếp các lô đã bán — 2 cách tính PHẢI ra cùng một số!'
-      },
-      {
-        name: 'Weighted-Average Unit Cost (Bình quân gia quyền)',
+        name: 'Weighted-Average Unit Cost',
         expr: 'Weighted-Average Unit Cost = COGAS ÷ Total Units Available for Sale',
-        note: 'Ending Inventory = Ending Units × Avg Cost; COGS = Units Sold × Avg Cost (hoặc COGAS − Ending Inventory).'
+        note: 'Giữ tối thiểu 4 chữ số thập phân trước khi nhân.'
       },
       {
-        name: 'Inventory Ratios (Đọc thêm Ch 6 LO3)',
-        expr: 'Inventory Turnover = COGS ÷ Average Inventory\nDays in Inventory = 365 ÷ Inventory Turnover',
-        note: 'Average Inventory = (Beginning Inventory + Ending Inventory) ÷ 2. Lower-of-Cost-or-Market (LCM): chọn min(Cost, Market) cho từng mặt hàng.'
+        name: 'Inventory Turnover, Days in Inventory & LIFO Reserve',
+        expr: 'Inventory Turnover = COGS ÷ Average Inventory\nDays in Inventory = 365 ÷ Inventory Turnover\nFIFO Inventory = LIFO Inventory + LIFO Reserve',
+        note: 'Average Inventory = (Beginning Inventory + Ending Inventory) ÷ 2.'
       }
     ],
     steps: [
       {
         title: 'Bước 1: Lập bảng Cost of Goods Available for Sale (COGAS)',
-        desc: 'Liệt kê Beginning Inventory và tất cả các lần Purchases (bỏ qua các dòng Sale khi cộng bảng này). Nhân Units × Unit Cost từng dòng → cộng ra Tổng Units Available và Tổng COGAS ($).'
+        desc: 'Gom Beginning Inventory + tất cả Purchases (bỏ qua ngày Sale giữa bảng vì đây là Periodic!). Cộng Tổng Units Available và Tổng COGAS ($).'
       },
       {
-        title: 'Bước 2: Xác định Total Units Sold và Ending Inventory Units',
-        desc: 'Đề có thể cho thẳng số lượng bán (Montel: 120 sold), hoặc cho nhiều lần bán (South Star: 3,600 + 1,400 = 5,000 sold; Matlock: 300 + 560 = 860 sold). Ending Units = Total Available − Total Sold.'
+        title: 'Bước 2: Tính Ending Inventory Units = Total Available − Total Sold',
+        desc: 'Nếu đề cho nhiều lần bán (như South Star 3,600 + 1,400 = 5,000), cộng tất cả các lần bán trước.'
       },
       {
-        title: 'Bước 3: Tính Ending Inventory bằng mẹo LISH / FISH',
-        desc: '• FIFO (LISH): Lấy Ending Units từ DƯỚI LÊN (lô mua mới nhất trước).\n• LIFO (FISH): Lấy Ending Units từ TRÊN XUỐNG (lô đầu kỳ cũ nhất trước).'
-      },
-      {
-        title: 'Bước 4: Tính COGS = COGAS − Ending Inventory & Prove COGS',
-        desc: 'Nếu đề hỏi "Prove the amount allocated to COGS" (như đề Montel), liệt kê từng lớp hàng ĐÃ BÁN (FIFO lấy từ trên xuống; LIFO lấy từ dưới lên) và chứng minh tổng khớp COGAS − Ending Inventory!'
+        title: 'Bước 3: Tính Ending Inventory (FIFO: Dưới lên / LIFO: Trên xuống) & Prove COGS',
+        desc: 'Sau khi tính COGS = COGAS − Ending Inventory, liệt kê từng lớp đã bán để chứng minh khớp 100%.'
       }
     ],
     terms: [
       {
-        en: 'LISH (Last-In, Still-Here) & FISH (First-In, Still-Here)',
-        vi: 'Mẹo nhớ cực nhanh từ slide Kimmel: FIFO → Ending là lô cuối (LISH); LIFO → Ending là lô đầu (FISH).',
-        tip: 'Nhớ mẹo này sẽ không bao giờ bị nhầm ngược chiều khi gấp giờ!'
+        en: 'LISH (FIFO) & FISH (LIFO)',
+        vi: 'FIFO → Ending Inventory là lô mới nhất (LISH). LIFO → Ending Inventory là lô cũ nhất (FISH).',
+        tip: 'Nhớ mẹo này sẽ không bao giờ lấy ngược chiều!'
       },
       {
-        en: 'Periodic System vs. Perpetual System with Sale Dates',
-        vi: 'Trong bảng đề South Star / Matlock có liệt kê ngày bán xen kẽ ngày mua (ví dụ bán Feb 7, Mar 8 rồi mua thêm June 8), nhưng vì là PERIODIC nên vẫn tính gộp cuối kỳ!',
-        tip: 'Đừng bị đánh lừa bởi ngày bán ở giữa bảng — hệ thống Periodic chỉ chốt sổ 1 lần cuối kỳ (June 30 / Nov 30 / Sept 30)!',
+        en: 'Understating Ending Inventory → Overstates COGS & Understates Net Income',
+        vi: 'Lỗi định giá tồn kho cuối kỳ (Appendix 6B): End Inv ↓ → COGS ↑ → Net Income ↓ (năm 1), và sang năm 2 đảo ngược hoàn toàn!',
+        tip: 'Cực hay ra trong câu hỏi lý thuyết/trắc nghiệm!',
         isTrap: true
+      },
+      {
+        en: 'IFRS Prohibits LIFO',
+        vi: 'Chuẩn kế toán quốc tế IFRS cấm dùng phương pháp LIFO (chỉ US GAAP cho phép LIFO).',
+        tip: 'Slide 6-64 & 6-68 nhấn mạnh trực tiếp câu hỏi này!'
       }
     ]
   },
@@ -352,99 +388,104 @@ window.CORE_CHAPTERS = [
     id: 'ch9',
     code: 'Ch 9 (+Ch 2)',
     examPart: 'Part IV (30đ)',
-    title: 'Long-Lived / Plant Assets & Balance Sheet Section',
-    subtitle: '3 Depreciation Methods · Asset Disposal (Sale & Retirement) · Plant Assets Section',
-    overview: 'Part IV chiếm tới 30 điểm (lớn nhất nhì đề!) với 2 dạng cực rõ: Dạng A (Disposal + Retirement + Plant Assets Balance Sheet như Tokyo/Pie Corp) và Dạng B (Bảng khấu hao 3 phương pháp như Chivase Co.).',
+    syllabusRef: 'CLO 2.1, 5.1–5.4 · Textbook: E3, 8; P2A, 4A · Slide ch09.pdf (79 tr.)',
+    title: 'Long-Lived Assets: Depreciation, Disposals & Intangibles',
+    subtitle: 'Cost & Expenditures · 3 Methods · Revising Dep · Disposals · Intangibles · ROA & Asset Turnover · IFRS',
+    overview: 'Part IV chiếm tới 30 điểm với 2 dạng: Dạng A (Disposal/Retirement + Balance Sheet) và Dạng B (Bảng khấu hao 3 phương pháp). Bản slide full (79 trang) bổ sung thêm Capital vs. Revenue Expenditures, Thay đổi ước tính khấu hao, Intangible Assets (LO 4), ROA/Asset Turnover (LO 5) và IFRS.',
     concepts: [
       {
-        en: '3 Depreciation Methods (3 Phương Pháp Khấu Hao)',
-        vi: 'Land KHÔNG BAO GIỜ khấu hao! Buildings và Equipment khấu hao theo 1 trong 3 phương pháp:',
+        en: 'Plant Asset Cost & Expenditures During Useful Life (LO 1)',
+        vi: 'Nguyên giá (Cost) gồm mọi chi phí cần thiết để mua và đưa tài sản vào trạng thái sẵn sàng sử dụng:',
         details: [
-          '1. Straight-Line (Đường thẳng): Khấu hao đều mỗi năm = (Cost − Salvage Value) ÷ Useful Life.',
-          '2. Units-of-Activity (Theo sản lượng / số dặm): Tính đơn giá khấu hao trên 1 đơn vị = (Cost − Salvage Value) ÷ Total Estimated Units, rồi nhân sản lượng thực tế trong năm.',
-          '3. Double-Declining-Balance (DDB — Số dư giảm dần kép): KHÔNG trừ Salvage Value ở công thức ban đầu! Tỷ lệ = 2 × (1 ÷ Useful Life). Mỗi năm nhân với Book Value đầu năm (= Cost − Accumulated Depreciation đầu năm). Chỉ chặn ở năm cuối sao cho Book Value không thấp hơn Salvage Value.'
+          'Land: Giá mua + phí môi giới + thuế chuyển nhượng + phí san lấp/phá dỡ nhà cũ (KHÔNG khấu hao!).',
+          'Land Improvements (bãi đỗ xe, hàng rào, đèn đường): CÓ giới hạn tuổi thọ nên PHẢI khấu hao!',
+          'Ordinary Repairs (bảo trì định kỳ giữ nguyên năng lực) → Revenue Expenditure (Dr. Maintenance & Repairs Expense).',
+          'Additions & Improvements (nâng cấp kéo dài tuổi thọ hoặc tăng công suất) → Capital Expenditure (Dr. Asset account).'
         ]
       },
       {
-        en: 'Disposal of Plant Assets: Sale & Retirement (Thanh lý & Bán TSCĐ)',
+        en: '3 Depreciation Methods & Revising Periodic Depreciation (LO 2)',
+        vi: '3 phương pháp khấu hao chắc chắn thi + quy tắc sửa đổi ước tính:',
+        details: [
+          '1. Straight-Line: (Cost − Salvage Value) ÷ Useful Life.',
+          '2. Units-of-Activity: [(Cost − Salvage Value) ÷ Total Estimated Units] × Actual Units Used (không nhân tháng!).',
+          '3. Double-Declining-Balance (DDB): Beginning Book Value × (2 ÷ Useful Life) — KHÔNG trừ Salvage Value trong công thức!',
+          'Revising Depreciation (thay đổi tuổi thọ hoặc salvage value): Tính lại theo (Remaining Book Value − New Salvage) ÷ Remaining Useful Life → áp dụng cho NĂM HIỆN TẠI và TƯƠNG LAI (prospective), KHÔNG điều chỉnh lại các năm quá khứ!'
+        ]
+      },
+      {
+        en: 'Disposal of Plant Assets: Sale & Retirement (LO 3)',
         vi: 'LUÔN LÀM ĐÚNG 2 BƯỚC cho mọi giao dịch bán/thanh lý TSCĐ:',
         details: [
-          'Bước 1 — Update Depreciation to date of disposal: Nếu bán/thanh lý giữa năm (ví dụ May 1 = 4/12 năm) hoặc cuối năm (Dec 31 = 12/12 năm), PHẢI trích khấu hao bổ sung trước: Dr. Depreciation Expense / Cr. Accumulated Depreciation—[Asset].',
-          'Bước 2 — Eliminate Asset & Record Gain/Loss: Tính Book Value = Cost − Total Accumulated Depreciation (đã cộng bước 1). So sánh Proceeds (tiền thu được) với Book Value:',
-          '• Proceeds > Book Value → Gain on Disposal of Plant Assets (Credit).',
-          '• Proceeds < Book Value → Loss on Disposal of Plant Assets (Debit).',
-          '• Retirement (thanh lý không thu tiền, Proceeds = $0): Nếu đã khấu hao hết (BV = 0) thì chỉ Dr. Accum Dep / Cr. Asset; nếu còn BV > 0 thì ghi Loss = BV.'
+          'Bước 1 — Update Depreciation: Trích khấu hao bổ sung đến đúng ngày bán/thanh lý (Dr. Depreciation Expense / Cr. Accum Dep).',
+          'Bước 2 — Eliminate Asset & Gain/Loss: Xóa Cost (Cr) và Total Accum Dep (Dr). Proceeds > Book Value → Gain (Cr); Proceeds < Book Value → Loss (Dr). Retirement (Proceeds = 0): nếu BV = 0 → không Gain/Loss; nếu BV > 0 → Loss = BV.'
         ]
       },
       {
-        en: 'Classified Balance Sheet — Plant Assets Section (Ch 2 + Ch 9)',
-        vi: 'Trình bày mục Property, Plant, and Equipment (Plant Assets) cuối kỳ:',
+        en: 'Intangible Assets (LO 4), Analysis Ratios (LO 5) & IFRS (Slide 9-52 → 9-78)',
+        vi: 'Nội dung bổ sung quan trọng từ slide full ch09.pdf:',
         details: [
-          'Land (ghi nguyên giá, không khấu hao)',
-          'Buildings — Less: Accumulated depreciation—buildings → Net Book Value của Buildings',
-          'Equipment — Less: Accumulated depreciation—equipment → Net Book Value của Equipment',
-          'Total Plant Assets = Land + Net Buildings + Net Equipment.'
+          'Limited-Life Intangibles (Patents 20 yrs, Copyrights life+70, Limited Franchises): Khấu hao dần gọi là Amortization (Dr. Amortization Expense / Cr. Patents — ghi giảm thẳng tài sản hoặc Accum Amortization).',
+          'Indefinite-Life Intangibles (Trademarks, Goodwill): KHÔNG khấu hao (No amortization), chỉ kiểm tra suy giảm giá trị (Impairment). Goodwill CHỈ được ghi nhận khi mua lại cả một doanh nghiệp (Purchase Price − FMV of Net Identifiable Assets), không bao giờ tự tạo nội bộ!',
+          'Research & Development (R&D) Costs: Dưới US GAAP, TẤT CẢ chi phí R&D đều ghi Expense ngay khi phát sinh! (Dưới IFRS: Research ghi Expense, nhưng Development sau khi đạt tính khả thi công nghệ được vốn hóa!).',
+          'IFRS còn cho phép Revaluation TSCĐ, yêu cầu Component Depreciation và dùng thuật ngữ "Residual value" thay cho "Salvage value".'
         ]
       }
     ],
     formulas: [
       {
-        name: 'Straight-Line Depreciation (SL)',
-        expr: 'Annual Dep = (Cost − Salvage Value) ÷ Useful Life\nPartial-Year Dep = Annual Dep × (Months used / 12)',
-        note: 'Đếm tháng cẩn thận: Jan 1 → May 1 = 4 tháng (Jan, Feb, Mar, Apr). July 1 → Dec 31 = 6 tháng.'
-      },
-      {
-        name: 'Units-of-Activity Depreciation',
-        expr: 'Dep Cost per Unit = (Cost − Salvage Value) ÷ Total Estimated Units\nAnnual Dep = Dep Cost per Unit × Actual Units Used in Year',
-        note: 'KHÔNG nhân số tháng (thời gian) vì đã tính theo mức độ sử dụng thực tế (miles, hours, units)!'
+        name: 'Straight-Line & Units-of-Activity',
+        expr: 'SL Annual = (Cost − Salvage Value) ÷ Useful Life\nUnits Rate = (Cost − Salvage Value) ÷ Total Estimated Units\nUnits Dep = Units Rate × Actual Units Used',
+        note: 'Partial-year SL nhân thêm (Months / 12); Units-of-Activity KHÔNG nhân tháng.'
       },
       {
         name: 'Double-Declining-Balance (DDB)',
-        expr: 'DDB Rate = (100% ÷ Useful Life) × 2\nYear t Dep = Book Value at Beginning of Year t × DDB Rate',
-        note: 'BẪY SỐ 1: KHÔNG lấy (Cost − Salvage) để nhân DDB Rate! Năm 1 lấy nguyên Cost × DDB Rate; Năm 2 lấy (Cost − Dep Năm 1) × DDB Rate.'
+        expr: 'DDB Rate = (100% ÷ Useful Life) × 2\nYear t Dep = Beginning Book Value × DDB Rate',
+        note: 'KHÔNG trừ Salvage Value ở công thức! Chỉ chặn Book Value cuối không nhỏ hơn Salvage Value.'
       },
       {
-        name: 'Book Value & Gain/Loss on Disposal',
-        expr: 'Book Value = Original Cost − Total Accumulated Depreciation\nGain (or Loss) = Cash Proceeds − Book Value',
-        note: 'Dương (+) = Gain (Credit); Âm (−) = Loss (Debit).'
+        name: 'Book Value & Disposal Gain / Loss',
+        expr: 'Book Value = Original Cost − Total Accumulated Depreciation\nGain (+) or Loss (−) = Cash Proceeds − Book Value',
+        note: 'Gain ghi Credit; Loss ghi Debit.'
+      },
+      {
+        name: 'Return on Assets (ROA) & Asset Turnover (Slide 9-63 → 9-68)',
+        expr: 'ROA = Net Income ÷ Average Total Assets = Profit Margin × Asset Turnover\nAsset Turnover = Net Sales ÷ Average Total Assets',
+        note: 'Ví dụ slide 9-68 (Paramour): Net Sales $420,000 ÷ Avg Assets $500,000 = 0.84 lần.'
       }
     ],
     steps: [
       {
-        title: 'Dạng A (Disposal + Balance Sheet): Cập nhật khấu hao trước, xóa sổ sau',
-        desc: 'Mỗi lần bán/thanh lý Equipment, đếm kỹ số năm đã khấu hao đến đầu năm hiện tại + số tháng dùng trong năm hiện tại. Sau đó mở nháp 4 chữ T (Land, Buildings, Accum Dep—Bldg, Equipment, Accum Dep—Equip) để cộng lên Balance Sheet không sót đồng nào.'
+        title: 'Dạng A (Disposal + Balance Sheet): Update Dep trước, xóa sổ sau',
+        desc: 'Đếm kỹ số năm đã khấu hao đến 1/1 năm nay + số tháng dùng năm nay. Mở nháp T-accounts (Land, Buildings, Accum Dep—Bldg, Equipment, Accum Dep—Equip) để lên Balance Sheet không sót đồng nào.'
       },
       {
-        title: 'Dạng B (Bảng 3 phương pháp): Tính lần lượt 3 cột cho từng tài sản',
-        desc: 'Cột 1 (Accum Dep 1/1/2021): tổng khấu hao các năm TRƯỚC 2021 (đếm số năm = 2021 − năm mua, ví dụ 1/1/2010 → 1/1/2021 là đúng 11 năm!). Cột 2 (Dep Exp 2021): khấu hao riêng năm 2021. Cột 3 (Book Value 12/31/2021) = Cost − (Cột 1 + Cột 2).'
-      },
-      {
-        title: 'Định khoản khấu hao cuối năm (Bảng 3 phương pháp)',
-        desc: 'Ghi bút toán Dr. Depreciation Expense / Cr. Accumulated Depreciation—[Asset] cho đúng số tiền ở Cột 2 (Depreciation Expense for 2021) của từng tài sản.'
+        title: 'Dạng B (Bảng 3 phương pháp): Tính lần lượt 3 cột (Accum 1/1 → Dep năm nay → BV 12/31)',
+        desc: 'Kiểm tra kỹ: Cột 1 đếm số năm trước năm hiện tại (2021 − 2010 = 11 năm); Cột 3 = Cost − (Cột 1 + Cột 2); bút toán định khoản chỉ ghi số ở Cột 2!'
       }
     ],
     terms: [
       {
-        en: 'DDB Ignores Salvage Value in Initial Computation',
-        vi: 'Phương pháp Double-Declining-Balance BỎ QUA Salvage Value khi tính khấu hao hàng năm (chỉ dùng Salvage Value làm sàn chặn năm cuối).',
-        tip: 'Ví dụ Chivase: Store Equipment Cost $60,000, Salvage $5,000, 5 năm (DDB 40%). Năm 2020 = $60,000 × 40% = $24,000 (KHÔNG trừ $5,000!). Năm 2021 = ($60,000 − $24,000) × 40% = $14,400.',
+        en: 'DDB Ignores Salvage Value Initially',
+        vi: 'DDB không trừ Salvage Value trong công thức tính hàng năm (năm 1 nhân thẳng với Cost!).',
+        tip: 'Ví dụ Chivase: $60,000 × 40% = $24,000 (KHÔNG lấy $55,000 × 40%!).',
         isTrap: true
       },
       {
-        en: 'Counting Years & Months (Đếm năm & tháng cực dễ lệch 1 năm!)',
-        vi: 'Mua Jan 1, 2010 → đến Jan 1, 2021 là 2021 − 2010 = 11 năm (2010, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20). Mua Jan 1, 2013 → đến Dec 31, 2022 là 10 năm tròn (9 năm trước + cả năm 2022).',
-        tip: 'Mẹo: (Năm sau − Năm trước) nếu cùng ngày 1/1. Nếu từ 1/1 đến 31/12 cùng năm thì tính là 1 năm đầy đủ!',
+        en: 'Land vs. Land Improvements',
+        vi: 'Land KHÔNG khấu hao; Land Improvements (bãi đỗ xe, hàng rào, đường lái xe) CÓ khấu hao!',
+        tip: 'Rất hay gặp trong bài tập phân loại chi phí TSCĐ (Ch 9 LO 1).',
         isTrap: true
       },
       {
-        en: 'Land Does NOT Depreciate',
-        vi: 'Đất đai (Land) không hao mòn nên KHÔNG trích khấu hao, KHÔNG có Accumulated Depreciation.',
-        tip: 'Khi bán Land chỉ so sánh Cash Proceeds với Cost để ghi Gain hoặc Loss.'
+        en: 'R&D Costs under GAAP vs. IFRS',
+        vi: 'GAAP: 100% R&D ghi Expense ngay. IFRS: Research ghi Expense, Development được Capitalize khi khả thi.',
+        tip: 'Nhớ thêm: Legal fees bảo vệ thành công Patent được Capitalize vào tài khoản Patents!'
       },
       {
-        en: 'Remaining Equipment Depreciation on Dec 31 (Bẫy đề Tokyo & Pie Corp)',
-        vi: 'Đề gốc ghi ý 6 chỉ nhắc khấu hao Building, không nhắc Equipment còn lại — nhưng Balance Sheet lập ngày 31/12/2022.',
-        tip: 'Trong lời giải các đề dạng A bên tab Giải Đề, mình đã trình bày rõ số theo đúng ý 1–6 đề bài VÀ hộp đối chiếu chuẩn giáo trình Kimmel (khi có trích thêm khấu hao Equipment còn lại) để bạn chủ động 100%!',
+        en: 'Remaining Equipment Dep on Dec 31 (Bẫy Tokyo/Pie Corp)',
+        vi: 'Đề chỉ nêu ý 6 là building depreciation — trong lời giải Dạng A mình trình bày rõ cả số theo ý 1–6 lẫn đối chiếu chuẩn Kimmel!',
+        tip: 'Bấm vào dòng Accum. Dep—Equipment trên Balance Sheet để xem cả 2 số.',
         isTrap: true
       }
     ]
@@ -452,55 +493,56 @@ window.CORE_CHAPTERS = [
   {
     id: 'ch8-core',
     code: 'Ch 8 (Thi)',
-    examPart: 'Mid Term 2 Q1',
+    examPart: 'Mid Term 2 Q1 · CLO 5',
+    syllabusRef: 'CLO 5.1–5.4 · Textbook: BE3, 5; E4, 5; P6A · Slide ch08.pdf (77 tr.)',
     title: 'Receivables in Adjusting Entries (Exam Focus)',
-    subtitle: 'Bad Debt Expense (% of Sales) · Accrued Interest on Notes Receivable',
-    overview: 'Chương 8 không chiếm 1 Part riêng trong Final, nhưng xuất hiện 2 ý điều chỉnh quan trọng trong Mid Term 2 (Fisk Corp): Dự phòng nợ khó đòi theo % doanh thu và Lãi phải thu trên Notes Receivable.',
+    subtitle: 'Bad Debt Expense (% of Sales) · Notes Receivable Accrued Interest & Maturity',
+    overview: 'Chương 8 nằm trong khung CLO 5.1–5.4 của Final Exam và đã xuất hiện trực tiếp trong Mid Term 2 (Fisk Corp) với 2 bút toán: Dự phòng nợ khó đòi (% of Sales) và Lãi phải thu trên Notes Receivable.',
     concepts: [
       {
         en: 'Percentage-of-Sales Basis (Bad Debt Expense)',
         vi: 'Khi đề cho "Estimated bad debts, 5% of sales" → nhân thẳng 5% × Sales Revenue để ra Bad Debt Expense, KHÔNG trừ số dư có sẵn trong Allowance for Doubtful Accounts!',
         details: [
           'Bút toán: Dr. Bad Debt Expense / Cr. Allowance for Doubtful Accounts.',
-          'Khác với Percentage-of-Receivables (Ch 8 đầy đủ): % of Receivables tính số dư ĐÍCH cuối kỳ của Allowance rồi mới trừ số dư cũ.'
+          'Khác với Percentage-of-Receivables (xem tab Đọc Thêm Ch 8 Full): % of Receivables tính số dư ĐÍCH cuối kỳ của Allowance rồi mới trừ số dư cũ.'
         ]
       },
       {
-        en: 'Accrued Interest on Notes Receivable',
-        vi: 'Doanh nghiệp cho vay / giữ thương phiếu phải thu (Notes Receivable) → cuối kỳ phải ghi nhận lãi dồn tích chưa thu tiền.',
+        en: 'Accrued Interest & Honoring Notes Receivable (Slide 8-54 → 8-57)',
+        vi: 'Xử lý thương phiếu phải thu khi vắt qua ngày khóa sổ (Fiscal Year-End):',
         details: [
-          'Bút toán: Dr. Interest Receivable (Asset ↑) / Cr. Interest Revenue (Revenue ↑).',
-          'Công thức: Face Value of Note × Annual Interest Rate × Time (Months/12 hoặc Days/360).'
+          'Tại ngày khóa sổ (ví dụ Sept. 30 hoặc Dec. 31): Dr. Interest Receivable / Cr. Interest Revenue (tính theo số tháng đã trôi qua).',
+          'Tại ngày đáo hạn (Maturity Date — ví dụ Nov. 1): Dr. Cash (Gốc + Tổng lãi) / Cr. Notes Receivable (Gốc) + Cr. Interest Receivable (phần đã trích trước) + Cr. Interest Revenue (phần lãi còn lại của kỳ mới).'
         ]
       }
     ],
     formulas: [
       {
         name: 'Bad Debt Expense (% of Sales)',
-        expr: 'Bad Debt Expense = Sales Revenue (or Credit Sales) × Estimated %',
-        note: 'Bỏ qua số dư cũ của Allowance for Doubtful Accounts khi dùng % of Sales!'
+        expr: 'Bad Debt Expense = Sales Revenue × Estimated Bad Debt %',
+        note: 'Bỏ qua số dư cũ của Allowance for Doubtful Accounts!'
       },
       {
-        name: 'Notes Receivable Interest',
-        expr: 'Interest Revenue = Face Value × Annual Rate × (Time in months / 12)',
-        note: 'Ví dụ Fisk Corp: $10,000 × 8% × 12/12 = $800.'
+        name: 'Notes Receivable Interest (Months or Days/360)',
+        expr: 'Interest = Face Value × Annual Rate × (Months / 12  or  Days / 360)',
+        note: 'Ví dụ slide 8-57: $3,400 × 6% × 90/360 = $51.'
       }
     ],
     steps: [
       {
-        title: 'Bước 1: Phân biệt đề cho "% of sales" hay "% of receivables"',
-        desc: '"5% of sales" → nhân thẳng vào Sales Revenue (không trừ Allowance cũ). "% of receivables" → nhân vào Accounts Receivable rồi lấy kết quả trừ số dư Credit (hoặc cộng số dư Debit) hiện có của Allowance.'
+        title: 'Bước 1: Phân biệt "% of sales" vs. "% of receivables"',
+        desc: '"% of sales" → nhân thẳng Sales Revenue. "% of receivables" → tính số dư đích rồi trừ số dư Credit (hoặc cộng số dư Debit) hiện có của Allowance.'
       },
       {
-        title: 'Bước 2: Kiểm tra Notes Receivable vs. Notes Payable',
+        title: 'Bước 2: Phân biệt Notes Receivable vs. Notes Payable',
         desc: 'Notes Receivable → Dr. Interest Receivable / Cr. Interest Revenue. Notes Payable → Dr. Interest Expense / Cr. Interest Payable.'
       }
     ],
     terms: [
       {
-        en: 'Allowance for Doubtful Accounts',
-        vi: 'Tài khoản điều chỉnh giảm tài sản (Contra-Asset, Normal Balance: Credit) dùng để giảm Accounts Receivable xuống Cash Realizable Value.',
-        tip: 'Cash Realizable Value (Net Receivables) = Accounts Receivable − Allowance for Doubtful Accounts.'
+        en: 'Allowance for Doubtful Accounts & Cash Realizable Value',
+        vi: 'Allowance là Contra-Asset (Normal Balance: Credit). Cash Realizable Value = Accounts Receivable − Allowance.',
+        tip: 'Không bao giờ Cr. thẳng vào Accounts Receivable khi lập dự phòng!'
       }
     ]
   }
@@ -510,88 +552,79 @@ window.EXTRA_CHAPTERS = [
   {
     id: 'ch1',
     code: 'Ch 1',
-    examPart: 'Đọc thêm',
+    examPart: 'Syllabus Buổi 1',
+    syllabusRef: 'CLO 1.1–1.4 · Textbook: BE4, 10; E11, 15; P5A · Slide ch01.pdf (26 tr.)',
     title: 'Introduction to Financial Statements',
-    subtitle: 'Forms of Business · 3 Business Activities · The 4 Financial Statements',
-    overview: 'Tổng quan nhập môn kế toán tài chính: ai dùng báo cáo tài chính, 3 loại hoạt động kinh doanh và mối liên kết giữa 4 báo cáo tài chính.',
+    subtitle: 'Forms of Business · Users · 3 Business Activities · 4 Financial Statements · Annual Report',
+    overview: 'Tổng quan nhập môn kế toán tài chính theo slide ch01.pdf: 3 loại hình doanh nghiệp, người dùng thông tin, 3 nhóm hoạt động kinh doanh, 4 báo cáo tài chính và các thành phần đi kèm trong Báo cáo thường niên (Annual Report).',
     concepts: [
       {
-        en: 'Forms of Business Organization & Users',
-        vi: '3 mô hình doanh nghiệp: Sole Proprietorship (tư nhân), Partnership (hợp danh), Corporation (công ty cổ phần — trách nhiệm hữu hạn, dễ huy động vốn).',
+        en: 'Forms of Business Organization & Users (CLO 1.1–1.2)',
+        vi: '3 loại hình: Sole Proprietorship (1 chủ, trách nhiệm vô hạn), Partnership (≥ 2 chủ, trách nhiệm vô hạn), Corporation (pháp nhân riêng biệt, trách nhiệm hữu hạn, dễ huy động vốn nhưng bị đánh thuế 2 lần).',
         details: [
-          'Internal Users (Nội bộ): Marketing, Management, Finance, HR.',
-          'External Users (Bên ngoài): Investors (nhà đầu tư), Creditors (chủ nợ/ngân hàng), Taxing Authorities (cơ quan thuế).'
+          'Internal Users: Management, Finance, Marketing, Human Resources.',
+          'External Users: Investors, Creditors, IRS (thuế), SEC, Labor Unions, Customers.'
         ]
       },
       {
-        en: '3 Principal Types of Business Activities',
-        vi: 'Mọi nghiệp vụ đều thuộc 1 trong 3 nhóm hoạt động:',
+        en: '3 Business Activities & 4 Financial Statements (CLO 1.4, 3.5)',
+        vi: 'Thứ tự lập 4 báo cáo bắt buộc vì số liệu nối đuôi nhau:',
         details: [
-          'Financing Activities (Tài trợ): Vay nợ (Notes/Bonds Payable) hoặc phát hành cổ phiếu (Common Stock), chi trả cổ tức (Dividends).',
-          'Investing Activities (Đầu tư): Mua/bán tài sản dài hạn phục vụ kinh doanh (Property, Plant, Equipment) và đầu tư tài chính.',
-          'Operating Activities (Kinh doanh): Tạo doanh thu (Revenues), phát sinh chi phí (Expenses), Inventory, Accounts Receivable, Accounts Payable.'
-        ]
-      },
-      {
-        en: 'The 4 Financial Statements & Their Exact Order',
-        vi: 'Bắt buộc lập theo đúng thứ tự vì số liệu báo cáo trước đổ sang báo cáo sau:',
-        details: [
-          '1. Income Statement (For a period): Revenues − Expenses = Net Income.',
-          '2. Retained Earnings Statement (For a period): Beginning RE + Net Income − Dividends = Ending RE.',
-          '3. Balance Sheet (At a specific date): Assets = Liabilities + Stockholders’ Equity (dùng Ending RE từ BC 2).',
-          '4. Statement of Cash Flows (For a period): Operating + Investing + Financing Cash Flows → giải thích số dư Cash trên Balance Sheet.'
+          '3 Activities: Financing (vay nợ, phát hành cổ phiếu, trả cổ tức), Investing (mua/bán TSCĐ & đầu tư dài hạn), Operating (doanh thu, chi phí, hàng tồn kho, công nợ hoạt động).',
+          '1. Income Statement (For a period) → Net Income.',
+          '2. Retained Earnings Statement (For a period) → Ending RE = Beg RE + Net Income − Dividends.',
+          '3. Balance Sheet (At a specific date) → Assets = Liabilities + Stockholders’ Equity.',
+          '4. Statement of Cash Flows (For a period) → Operating + Investing + Financing Cash Flows.',
+          'Annual Report còn gồm: MD&A (Management Discussion & Analysis), Notes to Financial Statements, và Auditor’s Report.'
         ]
       }
     ],
     formulas: [
       {
-        name: 'Basic Accounting Equation',
-        expr: 'Assets = Liabilities + Stockholders’ Equity',
-        note: 'Stockholders’ Equity = Common Stock + Retained Earnings.'
-      },
-      {
-        name: 'Retained Earnings Formula',
-        expr: 'Ending Retained Earnings = Beginning RE + Net Income − Dividends',
+        name: 'Basic Accounting Equation & Retained Earnings',
+        expr: 'Assets = Liabilities + Stockholders’ Equity\nEnding RE = Beginning RE + Net Income − Dividends',
         note: 'Dividends KHÔNG phải Expense — không nằm trên Income Statement!'
       }
     ],
     steps: [
       {
         title: 'Thứ tự lập 4 báo cáo',
-        desc: 'Income Statement (tìm Net Income) → Retained Earnings Statement (tìm Ending RE) → Balance Sheet (kiểm tra A = L + E) → Statement of Cash Flows.'
+        desc: 'Income Statement → Retained Earnings Statement → Balance Sheet → Statement of Cash Flows.'
       }
     ],
     terms: [
       {
-        en: 'Sarbanes-Oxley Act (SOX)',
-        vi: 'Đạo luật của Mỹ ban hành sau các bê bối kế toán (Enron, WorldCom) nhằm siết chặt đạo đức nghề nghiệp và kiểm soát nội bộ trong báo cáo tài chính.',
-        tip: 'Hay xuất hiện trong câu hỏi trắc nghiệm/lý thuyết nhập môn.'
+        en: 'Sarbanes-Oxley Act (SOX) & Annual Report Components',
+        vi: 'SOX siết chặt trách nhiệm đạo đức & kiểm soát nội bộ. Báo cáo thường niên ngoài 4 BCTC còn có MD&A, Notes và Auditor’s Report.',
+        tip: 'Auditor’s Report độc lập xác nhận BCTC trình bày trung thực theo GAAP (unqualified opinion).'
       }
     ]
   },
   {
     id: 'ch2',
     code: 'Ch 2 (Full)',
-    examPart: 'Bổ sung (Plant Assets có thi)',
+    examPart: 'Syllabus Buổi 2',
+    syllabusRef: 'CLO 2.1–2.4 · Textbook: BE1, 9; E1, 5; P3A · Slide ch02.pdf (65 tr.)',
     title: 'A Further Look at Financial Statements',
-    subtitle: 'Classified Balance Sheet · Financial Ratios · GAAP Principles',
-    overview: 'Cách phân loại đầy đủ bảng cân đối kế toán (Classified Balance Sheet), bộ chỉ số tài chính cơ bản (Liquidity, Profitability, Solvency) và các nguyên tắc kế toán GAAP.',
+    subtitle: 'Classified Balance Sheet · Liquidity, Profitability & Solvency Ratios · GAAP Concepts',
+    overview: 'Toàn bộ Chương 2 theo slide ch02.pdf (65 trang): phân nhóm chuẩn của Classified Balance Sheet, bộ chỉ số phân tích tài chính (EPS, Working Capital, Current Ratio, Debt to Assets, Free Cash Flow) và khung khái niệm GAAP.',
     concepts: [
       {
-        en: 'Standard Classified Balance Sheet Sections',
-        vi: 'Phân nhóm chuẩn trên Bảng cân đối kế toán:',
+        en: 'Standard Classified Balance Sheet Sections (CLO 2.1)',
+        vi: 'Phân nhóm tài sản và nguồn vốn theo tính thanh khoản và kỳ hạn:',
         details: [
-          'Assets: (1) Current Assets (xếp theo tính thanh khoản giảm dần: Cash, Short-term Investments, AR, Inventory, Supplies, Prepaid), (2) Long-term Investments, (3) Property, Plant, and Equipment (Plant Assets), (4) Intangible Assets.',
-          'Liabilities & Stockholders’ Equity: (1) Current Liabilities (trả trong 1 năm hoặc 1 chu kỳ kinh doanh), (2) Long-term Liabilities (Bonds Payable, Mortgage Payable), (3) Stockholders’ Equity (Common Stock + Retained Earnings).'
+          'Assets: (1) Current Assets (xếp theo thứ tự thanh khoản giảm dần: Cash, Short-term Investments, AR, Inventory, Supplies, Prepaid), (2) Long-term Investments, (3) Property, Plant, and Equipment (Plant Assets), (4) Intangible Assets.',
+          'Liabilities & Stockholders’ Equity: (1) Current Liabilities (trả trong 1 năm hoặc 1 operating cycle — lấy cái dài hơn), (2) Long-term Liabilities, (3) Stockholders’ Equity (Common Stock + Retained Earnings).'
         ]
       },
       {
-        en: 'GAAP Assumptions & Principles',
-        vi: 'Các giả định và nguyên tắc nền tảng:',
+        en: 'GAAP Conceptual Framework (Qualitative Characteristics, Assumptions, Principles)',
+        vi: 'Khung khái niệm báo cáo tài chính GAAP:',
         details: [
-          'Qualitative Characteristics: Relevance (phù hợp) & Faithful Representation (trung thực); nâng cao: Comparability, Verifiability, Timeliness, Understandability.',
+          'Fundamental Qualities: Relevance (predictive value, confirmatory value, materiality) & Faithful Representation (complete, neutral, free from error).',
+          'Enhancing Qualities: Comparability, Consistency, Verifiability, Timeliness, Understandability.',
           'Assumptions: Monetary Unit, Economic Entity, Periodicity, Going Concern.',
-          'Principles: Historical Cost (giá gốc), Fair Value, Full Disclosure.'
+          'Principles: Historical Cost, Fair Value, Full Disclosure. Constraint: Cost Constraint.'
         ]
       }
     ],
@@ -599,66 +632,54 @@ window.EXTRA_CHAPTERS = [
       {
         name: 'Liquidity Ratios (Khả năng thanh toán ngắn hạn)',
         expr: 'Working Capital = Current Assets − Current Liabilities\nCurrent Ratio = Current Assets ÷ Current Liabilities',
-        note: 'Current Ratio cao hơn cho thấy khả năng trả nợ ngắn hạn tốt hơn.'
+        note: 'Lưu ý slide 10-62: Dùng tiền mặt trả nợ AP ($2,000) làm Working Capital KHÔNG ĐỔI, nhưng làm Current Ratio TĂNG (nếu ban đầu > 1)!'
       },
       {
         name: 'Profitability & Solvency Ratios',
-        expr: 'EPS = (Net Income − Preferred Dividends) ÷ Weighted-Avg Common Shares\nDebt to Assets Ratio = Total Liabilities ÷ Total Assets\nFree Cash Flow = Cash from Operations − Capital Expenditures − Cash Dividends',
-        note: 'Debt to Assets càng cao thì rủi ro tài chính (solvency risk) càng cao.'
+        expr: 'EPS = (Net Income − Preferred Dividends) ÷ Weighted-Avg Common Shares\nDebt to Assets Ratio = Total Liabilities ÷ Total Assets\nFree Cash Flow = Cash Provided by Operations − Capital Expenditures − Cash Dividends',
+        note: 'Debt to Assets càng cao → rủi ro mất khả năng thanh toán dài hạn (solvency risk) càng lớn.'
       }
     ],
     steps: [
       {
-        title: 'Phân biệt Current vs. Long-Term',
-        desc: 'Current = dự kiến chuyển thành tiền / tiêu dùng / thanh toán trong vòng 1 năm hoặc 1 operating cycle (lấy cái dài hơn).'
+        title: 'Mẹo nhớ phân biệt Liquidity vs. Solvency',
+        desc: 'Liquidity = khả năng trả nợ NGẮN HẠN (Working Capital, Current Ratio). Solvency = khả năng tồn tại & trả nợ DÀI HẠN (Debt to Assets, Times Interest Earned, Free Cash Flow).'
       }
     ],
     terms: [
       {
-        en: 'Going Concern Assumption (Giả định hoạt động liên tục)',
-        vi: 'Giả định doanh nghiệp sẽ tiếp tục hoạt động đủ lâu để thực hiện các cam kết, không bị giải thể trong tương lai gần.',
-        tip: 'Là cơ sở để ghi tài sản theo Historical Cost thay vì giá thanh lý.'
+        en: 'Materiality & Cost Constraint',
+        vi: 'Materiality (Trọng yếu): Một mục có kích thước đủ lớn để ảnh hưởng quyết định nhà đầu tư. Cost Constraint: Lợi ích thông tin phải vượt chi phí lập báo cáo.',
+        tip: 'Hay ra ở câu hỏi nhận định GAAP.'
       }
     ]
   },
   {
     id: 'ch8-full',
     code: 'Ch 8 (Full)',
-    examPart: 'Đọc thêm đầy đủ',
+    examPart: 'Syllabus Buổi 9 · CLO 5',
+    syllabusRef: 'CLO 5.1–5.4 · Textbook: BE3, 5; E4, 5; P6A · Slide ch08.pdf (77 tr.)',
     title: 'Reporting & Analyzing Receivables (Full)',
-    subtitle: 'Allowance Method (% Receivables / Aging) · Write-Off & Recovery · Factoring · Notes Receivable',
-    overview: 'Toàn bộ chương 8: các phương pháp xử lý nợ khó đòi, thu hồi nợ đã xóa sổ, bán khoản phải thu (Factoring), bán hàng qua thẻ tín dụng và nghiệp vụ thương phiếu phải thu.',
+    subtitle: 'Allowance Method (% Receivables / Aging) · Write-Off & Recovery · Factoring · Notes · Managing AR',
+    overview: 'Toàn bộ Chương 8 theo slide ch08.pdf (77 trang): Allowance Method (% Receivables / Aging), Write-off & Recovery, Factoring & Credit Card Sales, 5 bước quản trị phải thu, AR Turnover và GAAP vs. IFRS.',
     concepts: [
       {
-        en: 'Allowance Method: Write-off & Recovery',
-        vi: 'Xóa sổ khoản nợ chắc chắn không thu được và xử lý nếu khách bất ngờ trả lại tiền sau khi xóa sổ:',
+        en: 'Allowance Method: % of Receivables, Write-off & Recovery (LO 2)',
+        vi: 'So sánh cách ước tính và xử lý thực tế khoản nợ không thu được:',
         details: [
-          'Write-off (Xóa sổ): Dr. Allowance for Doubtful Accounts / Cr. Accounts Receivable. (KHÔNG ảnh hưởng Net Income và KHÔNG làm thay đổi Cash Realizable Value!).',
-          'Recovery (Thu hồi nợ đã xóa): (1) Đảo lại bút toán xóa sổ: Dr. AR / Cr. Allowance for Doubtful Accounts; (2) Ghi thu tiền: Dr. Cash / Cr. AR.'
+          'Percentage-of-Receivables (Aging Schedule): Tính SỐ DƯ ĐÍCH cuối kỳ của Allowance. Nếu Allowance đang dư Credit → Bad Debt Exp = Required − Cr Bal; nếu đang dư Debit → Bad Debt Exp = Required + Dr Bal.',
+          'Write-off (Xóa sổ nợ chắc chắn mất): Dr. Allowance for Doubtful Accounts / Cr. Accounts Receivable. KHÔNG ảnh hưởng Net Income và KHÔNG làm đổi Cash Realizable Value!',
+          'Recovery (Thu hồi nợ đã xóa): (1) Dr. AR / Cr. Allowance; (2) Dr. Cash / Cr. AR.'
         ]
       },
       {
-        en: 'Percentage-of-Receivables (Aging Schedule)',
-        vi: 'Khác với % of Sales, phương pháp % of Receivables xác định SỐ DƯ CUỐI KỲ mong muốn của Allowance.',
+        en: 'Factoring, Credit Card Sales & 5 Steps of Managing Receivables (LO 2 & LO 4)',
+        vi: 'Tăng tốc dòng tiền và quản trị công nợ (Slide 8-59 → 8-69):',
         details: [
-          'Nếu Allowance đang dư Credit: Bad Debt Expense = Required Ending Balance − Existing Credit Balance.',
-          'Nếu Allowance đang dư Debit: Bad Debt Expense = Required Ending Balance + Existing Debit Balance.'
-        ]
-      },
-      {
-        en: 'Factoring & National Credit Card Sales',
-        vi: 'Chuyển nhanh khoản phải thu thành tiền mặt bằng cách chịu phí dịch vụ:',
-        details: [
-          'Factoring (Bán AR cho công ty tài chính, phí 1–3%): Dr. Cash + Dr. Service Charge Expense / Cr. Accounts Receivable.',
-          'Credit Card Sales (Visa/Mastercard, phí 2–4%): Ghi như bán tiền mặt: Dr. Cash + Dr. Service Charge Expense / Cr. Sales Revenue.'
-        ]
-      },
-      {
-        en: 'Notes Receivable — Honoring vs. Dishonoring',
-        vi: 'Khi thương phiếu đến hạn (Maturity Date):',
-        details: [
-          'Honored (Khách trả đúng hạn): Dr. Cash / Cr. Notes Receivable + Cr. Interest Revenue (và Interest Receivable nếu đã trích trước).',
-          'Dishonored (Khách vỡ nợ, vẫn kỳ vọng đòi được): Dr. Accounts Receivable (Principal + Interest) / Cr. Notes Receivable + Cr. Interest Revenue.'
+          'Factoring (Bán AR cho công ty tài chính): Dr. Cash + Dr. Service Charge Expense / Cr. Accounts Receivable.',
+          'National Credit Card Sales (Visa/Mastercard): Dr. Cash + Dr. Service Charge Expense / Cr. Sales Revenue.',
+          '5 Steps of Managing Receivables: (1) Determine to whom to extend credit → (2) Establish payment period → (3) Monitor collections (Aging monthly) → (4) Evaluate liquidity (AR Turnover) → (5) Accelerate cash receipts.',
+          'GAAP vs. IFRS: Khi Factoring, GAAP chỉ dựa vào "loss of control", còn IFRS kết hợp "risks & rewards" + "loss of control" và cho phép partial derecognition.'
         ]
       }
     ],
@@ -666,113 +687,126 @@ window.EXTRA_CHAPTERS = [
       {
         name: 'Accounts Receivable Turnover & Average Collection Period',
         expr: 'AR Turnover = Net Credit Sales ÷ Average Net Accounts Receivable\nAverage Collection Period = 365 ÷ AR Turnover',
-        note: 'Đo tốc độ thu hồi công nợ của doanh nghiệp.'
+        note: 'Ví dụ slide 8-69: Average Collection Period không nên vượt quá kỳ hạn tín dụng (credit term).'
       },
       {
-        name: 'Maturity Value of a Note',
+        name: 'Maturity Value of Notes Receivable',
         expr: 'Interest = Face Value × Annual Rate × (Days / 360  or  Months / 12)\nMaturity Value = Face Value + Total Interest',
-        note: 'Kimmel dùng cơ sở 360 ngày cho thương phiếu tính theo ngày.'
+        note: 'Honored: Dr. Cash / Cr. Notes Rec + Cr. Interest Rev. Dishonored: Dr. AR / Cr. Notes Rec + Cr. Interest Rev.'
       }
     ],
     steps: [
       {
         title: 'Phân biệt Direct Write-Off vs. Allowance Method',
-        desc: 'Direct Write-Off (Dr. Bad Debt Exp / Cr. AR) vi phạm Matching Principle nên KHÔNG được chấp nhận theo GAAP (trừ khi số tiền không trọng yếu).'
+        desc: 'Direct Write-Off (Dr. Bad Debt Exp / Cr. AR) vi phạm nguyên tắc phù hợp (Matching) nên KHÔNG hợp chuẩn GAAP & IFRS.'
       }
     ],
     terms: [
       {
-        en: 'Cash Realizable Value (Giá trị thuần có thể thực hiện)',
-        vi: 'Số tiền mặt thực tế kỳ vọng thu được từ Accounts Receivable (= AR − Allowance for Doubtful Accounts).',
-        tip: 'Bút toán Write-off giảm cả AR và Allowance cùng 1 số tiền nên Cash Realizable Value KHÔNG ĐỔI!'
+        en: 'Write-off Does NOT Change Cash Realizable Value',
+        vi: 'Bút toán xóa sổ giảm đồng thời AR và Allowance cùng một số tiền nên Net Receivables (Cash Realizable Value) giữ nguyên 100%!',
+        tip: 'Bẫy trắc nghiệm siêu phổ biến của Ch 8!',
+        isTrap: true
       }
     ]
   },
   {
     id: 'ch10',
     code: 'Ch 10',
-    examPart: 'Đọc thêm',
-    title: 'Reporting & Analyzing Liabilities',
-    subtitle: 'Current Liabilities · Sales Taxes · Payroll · Bonds Payable (Par / Discount / Premium)',
-    overview: 'Toàn bộ chương 10: nợ ngắn hạn (Notes Payable, Sales Taxes Payable, Unearned Revenue, Current Maturities of Long-Term Debt, Payroll) và Trái phiếu phải trả (Bonds Payable).',
+    examPart: 'Syllabus Buổi 12 · CLO 5',
+    syllabusRef: 'CLO 5.1–5.4 · Textbook: E1, 3; P2A–5A · Slide ch10.pdf (89 tr.)',
+    title: 'Reporting & Analyzing Liabilities (Full + Appendices 10A–10C)',
+    subtitle: 'Current Liabilities · Payroll · Bonds (Par/Discount/Premium) · SL & Effective-Interest · Mortgages · IFRS',
+    overview: 'Toàn bộ Chương 10 theo slide ch10.pdf (89 trang), bao gồm đầy đủ 3 phụ lục mới: Appendix 10A (Phân bổ chiết khấu/phụ trội trái phiếu đường thẳng), Appendix 10B (Phương pháp lãi suất thực), Appendix 10C (Vay thế chấp trả góp Mortgage Payable) và GAAP vs. IFRS.',
     concepts: [
       {
-        en: 'Key Current Liabilities',
-        vi: 'Các khoản nợ ngắn hạn phổ biến và cách định khoản:',
+        en: 'Current Liabilities, Sales Taxes & Payroll (LO 1)',
+        vi: 'Các khoản nợ ngắn hạn quan trọng (trả trong 1 năm hoặc 1 chu kỳ kinh doanh):',
         details: [
-          'Sales Taxes Payable (Thuế bán hàng thu hộ Nhà nước): Không phải doanh thu! Nếu tổng tiền thu $10,600 đã gồm 6% thuế → Sales Revenue = $10,600 ÷ 1.06 = $10,000; Sales Taxes Payable = $600.',
-          'Current Maturities of Long-Term Debt: Phần gốc nợ dài hạn đến hạn trả trong vòng 1 năm tới → phân loại sang Current Liabilities (không cần bút toán điều chỉnh).',
-          'Payroll Taxes: Employee withholdings (FICA, Income Tax) giảm lương thực nhận của nhân viên; Employer Payroll Tax Expense (FICA, FUTA, SUTA) là chi phí riêng của công ty.'
+          'Sales Taxes Payable: Nếu máy tính tiền gộp tổng thu $10,600 gồm 6% thuế → Sales Revenue = $10,600 ÷ 1.06 = $10,000; Sales Taxes Payable = $600.',
+          'Current Maturities of Long-Term Debt: Phần gốc đến hạn trong 1 năm tới chuyển sang Current Liabilities (không cần adjusting entry).',
+          'Payroll: Withholdings (FICA, Federal/State Income Tax) trừ từ lương nhân viên; Employer Payroll Tax Expense (FICA, FUTA, SUTA) là chi phí riêng của doanh nghiệp.'
         ]
       },
       {
-        en: 'Bonds Payable — Contractual Rate vs. Market Rate',
-        vi: 'Giá phát hành trái phiếu phụ thuộc vào so sánh lãi suất danh nghĩa (Contractual/Stated Rate) và lãi suất thị trường (Market Rate):',
+        en: 'Bonds Payable: Par, Discount, Premium & Amortization (LO 2–3, App. 10A & 10B)',
+        vi: 'Định giá và phân bổ trái phiếu (Slide 10-64 → 10-76):',
         details: [
-          'Contractual Rate = Market Rate → Issued at Face Value (Par = 100).',
-          'Contractual Rate < Market Rate → Issued at a DISCOUNT (< 100): Dr. Cash + Dr. Discount on Bonds Payable / Cr. Bonds Payable.',
-          'Contractual Rate > Market Rate → Issued at a PREMIUM (> 100): Dr. Cash / Cr. Bonds Payable + Cr. Premium on Bonds Payable.',
-          'Carrying Value = Face Value − Unamortized Discount (hoặc + Unamortized Premium).'
+          'Contractual Rate < Market Rate → Issued at DISCOUNT (giá < 100): Dr. Cash + Dr. Discount on Bonds Payable / Cr. Bonds Payable.',
+          'Contractual Rate > Market Rate → Issued at PREMIUM (giá > 100): Dr. Cash / Cr. Bonds Payable + Cr. Premium on Bonds Payable.',
+          'Appendix 10A (Straight-Line Amortization): Phân bổ đều Discount/Premium mỗi kỳ. Discount làm TĂNG Interest Expense (Dr. Interest Exp $10,400 / Cr. Discount $400 + Cr. Interest Payable $10,000); Premium làm GIẢM Interest Expense (Dr. Interest Exp $9,600 + Dr. Premium $400 / Cr. Interest Payable $10,000).',
+          'Appendix 10B (Effective-Interest Method): Interest Expense = Carrying Value đầu kỳ × Effective Interest Rate; Amortization = |Interest Expense − Cash Interest Paid|.'
+        ]
+      },
+      {
+        en: 'Appendix 10C (Mortgage Notes Payable) & GAAP vs. IFRS (Slide 10-77 → 10-88)',
+        vi: 'Vay thế chấp trả góp và khác biệt IFRS:',
+        details: [
+          'Mortgage Installment Payment: Mỗi kỳ trả 1 khoản cố định (ví dụ $50,926) gồm 2 phần: (1) Dr. Interest Expense (= Unpaid Balance × Rate) và (2) Dr. Mortgage Payable (giảm dần gốc nợ) / Cr. Cash.',
+          'GAAP vs. IFRS: IFRS BẮT BUỘC dùng Effective-Interest Method (không cho Straight-line), ghi trái phiếu theo giá ròng (Dr. Cash $97k / Cr. Bonds Payable $97k — không mở tài khoản Discount/Premium riêng), và tách Convertible Bonds thành 2 phần Nợ + Vốn chủ.'
         ]
       }
     ],
     formulas: [
       {
-        name: 'Sales Tax Extraction (Tách thuế từ tổng thu)',
-        expr: 'Sales Revenue = Total Cash Receipts ÷ (1 + Sales Tax Rate)\nSales Taxes Payable = Total Cash Receipts − Sales Revenue',
-        note: 'Bẫy hay gặp khi máy tính tiền gộp chung doanh thu và thuế bán hàng.'
+        name: 'Sales Tax Extraction & Times Interest Earned',
+        expr: 'Sales Revenue = Total Receipts ÷ (1 + Tax Rate)\nTimes Interest Earned = (Net Income + Interest Expense + Income Tax Expense) ÷ Interest Expense',
+        note: 'Ví dụ slide 10-63 (Trout): ($14,000 + $2,800 + $900) ÷ $900 = 19.67 lần.'
       },
       {
-        name: 'Times Interest Earned Ratio',
-        expr: 'Times Interest Earned = (Net Income + Interest Expense + Income Tax Expense) ÷ Interest Expense',
-        note: 'Đo khả năng trả lãi vay từ lợi nhuận trước lãi và thuế (EBIT).'
+        name: 'Bond Effective-Interest Amortization (App. 10B)',
+        expr: 'Bond Interest Expense = Beginning Carrying Value × Effective Rate\nAmortization = | Bond Interest Expense − (Face Value × Contractual Rate) |',
+        note: 'Carrying Value tăng dần về mệnh giá với Discount, và giảm dần về mệnh giá với Premium.'
       }
     ],
     steps: [
       {
-        title: 'Xác định Bond Issued at Discount hay Premium',
-        desc: 'Giá trích dẫn 97 nghĩa là 97% mệnh giá (Discount 3%); giá 102 nghĩa là 102% mệnh giá (Premium 2%).'
+        title: 'Nhớ chiều tác động của Discount & Premium lên Interest Expense',
+        desc: 'Discount = bán rẻ hơn mệnh giá → chi phí đi vay thực tế CAO HƠN lãi danh nghĩa (+ Amortization). Premium = bán đắt hơn mệnh giá → chi phí đi vay thực tế THẤP HƠN lãi danh nghĩa (− Amortization).'
       }
     ],
     terms: [
       {
-        en: 'Secured vs. Unsecured (Debenture) & Convertible vs. Callable Bonds',
-        vi: 'Secured: có tài sản thế chấp; Unsecured: tín chấp; Convertible: được chuyển đổi thành cổ phiếu phổ thông; Callable: công ty phát hành có quyền mua lại trước hạn.',
-        tip: 'Discount on Bonds Payable là Contra-Liability (dư Debit); Premium là Adjunct Liability (dư Credit).'
+        en: 'Debt Covenants & IFRS Bond Accounting',
+        vi: 'Debt Covenants là các điều khoản ràng buộc bảo vệ chủ nợ (giữ mức tối thiểu Current Ratio, Times Interest Earned...).',
+        tip: 'IFRS không dùng tài khoản riêng Discount/Premium on Bonds Payable mà ghi thẳng giá ròng vào Bonds Payable!'
       }
     ]
   },
   {
     id: 'ch11',
     code: 'Ch 11',
-    examPart: 'Đọc thêm',
-    title: 'Reporting & Analyzing Stockholders’ Equity',
-    subtitle: 'Common & Preferred Stock · Treasury Stock · Cash/Stock Dividends · Stock Splits',
-    overview: 'Toàn bộ chương 11 về Vốn chủ sở hữu của công ty cổ phần: phát hành cổ phiếu có mệnh giá, mua cổ phiếu quỹ, chia cổ tức tiền mặt, chia cổ tức cổ phiếu và tách cổ phiếu.',
+    examPart: 'Syllabus Buổi 13 · CLO 5',
+    syllabusRef: 'CLO 5.1–5.4 · Textbook: E1–3; P1A–3A · Slide ch11.pdf (92 tr.)',
+    title: 'Reporting & Analyzing Stockholders’ Equity (Full + App. 11A)',
+    subtitle: 'Common & Preferred · Treasury Stock · Cash/Stock Dividends · Stock Splits · ROE & Debt vs Equity · IFRS',
+    overview: 'Toàn bộ Chương 11 theo slide ch11.pdf (92 trang): phát hành cổ phiếu, cổ phiếu quỹ, so sánh Stock Dividends vs. Stock Splits, Appendix 11A (định khoản Stock Dividends), Retained Earnings Deficit/Restrictions, quyết định Debt vs. Equity và GAAP vs. IFRS.',
     concepts: [
       {
-        en: 'Issuing Common & Preferred Stock',
-        vi: 'Phân biệt vốn góp theo mệnh giá (Par Value) và thặng dư vốn cổ phần (Paid-in Capital in Excess of Par):',
+        en: 'Common Stock, Preferred Stock & Treasury Stock (LO 1–2)',
+        vi: 'Phân biệt nguồn vốn góp và cổ phiếu quỹ:',
         details: [
-          'Phát hành Common Stock trên mệnh giá: Dr. Cash (Shares × Issue Price) / Cr. Common Stock (Shares × Par) + Cr. Paid-in Capital in Excess of Par Value—Common Stock.',
-          'Preferred Stock có quyền ưu tiên nhận cổ tức (thường có tính Cumulative — tích lũy cổ tức chưa trả của các năm trước gọi là Dividends in Arrears) và ưu tiên chia tài sản khi giải thể, nhưng thường không có quyền biểu quyết.'
+          'Phát hành trên mệnh giá: Dr. Cash / Cr. Common Stock (Shares × Par) + Cr. Paid-in Capital in Excess of Par Value.',
+          'Preferred Stock: Ưu tiên nhận cổ tức (thường có tính Cumulative — cổ tức chưa trả năm trước gọi là Dividends in Arrears) và ưu tiên chia tài sản khi giải thể.',
+          'Treasury Stock (Cost Method): Contra Stockholders’ Equity (Normal Debit), KHÔNG phải Asset! Mua lại: Dr. Treasury Stock / Cr. Cash → giảm Total Equity và giảm Outstanding Shares (= Issued − Treasury).'
         ]
       },
       {
-        en: 'Treasury Stock (Cổ phiếu quỹ — Cost Method)',
-        vi: 'Cổ phiếu do chính công ty mua lại từ thị trường. Là tài khoản Contra Stockholders’ Equity (dư Debit), KHÔNG phải Asset!',
+        en: 'Cash Dividends, Stock Dividends (App. 11A) & Stock Splits (LO 3, Slide 11-60 → 11-82)',
+        vi: 'So sánh cực kỳ hay thi giữa 3 hình thức:',
         details: [
-          'Mua cổ phiếu quỹ: Dr. Treasury Stock (Shares × Purchase Cost) / Cr. Cash. Làm GIẢM Total Stockholders’ Equity và GIẢM số cổ phiếu đang lưu hành (Outstanding Shares).',
-          'Lưu ý: Issued Shares − Treasury Shares = Outstanding Shares (chỉ Outstanding Shares mới được nhận cổ tức).'
+          'Cash Dividends: Declaration Date (Dr. Cash Dividends / Cr. Dividends Payable → Equity ↓, Liability ↑); Record Date (No Entry); Payment Date (Dr. Dividends Payable / Cr. Cash).',
+          'Stock Dividends (Appendix 11A — ví dụ 10% small stock dividend, ghi theo Market Price): Declaration Date: Dr. Stock Dividends (New Shares × Market Price) / Cr. Common Stock Dividends Distributable (New Shares × Par) + Cr. PIC in Excess of Par. Distribution Date: Dr. Common Stock Dividends Distributable / Cr. Common Stock. Tác động: Retained Earnings ↓, Paid-in Capital ↑ cùng số tiền → **Total Stockholders’ Equity KHÔNG ĐỔI**, Par Value KHÔNG ĐỔI!',
+          'Stock Split (ví dụ 2-for-1): Nhân đôi số cổ phiếu, chia đôi Par Value → **NO JOURNAL ENTRY**, Retained Earnings / Paid-in Capital / Total Equity đều KHÔNG ĐỔI!'
         ]
       },
       {
-        en: 'Cash Dividends, Stock Dividends & Stock Splits',
-        vi: 'So sánh tác động lên Tổng Vốn chủ sở hữu (Total Stockholders’ Equity):',
+        en: 'Retained Earnings Deficit, Debt vs. Equity & GAAP vs. IFRS (LO 4 & 6)',
+        vi: 'Nội dung cuối chương từ slide ch11.pdf (trang 67–91):',
         details: [
-          'Cash Dividends: 3 ngày quan trọng: (1) Declaration Date: Dr. Cash Dividends / Cr. Dividends Payable (giảm Equity, tăng Liability); (2) Record Date: No Entry; (3) Payment Date: Dr. Dividends Payable / Cr. Cash.',
-          'Stock Dividends (Cổ tức bằng cổ phiếu): Chuyển từ Retained Earnings sang Paid-in Capital → Tổng Stockholders’ Equity KHÔNG ĐỔI!',
-          'Stock Split (Tách cổ phiếu, ví dụ 2-for-1): Tăng gấp đôi số cổ phiếu, giảm một nửa Par Value → KHÔNG cần Journal Entry, Tổng Equity KHÔNG ĐỔI!'
+          'Deficit: Số dư bên DEBIT của Retained Earnings (lỗ lũy kế). Retained Earnings Restrictions (Legal / Contractual / Voluntary) phải thuyết minh trên Notes.',
+          'Debt vs. Equity Financing: Phát hành Trái phiếu (Bonds) có 3 ưu điểm so với Common Stock: (1) Không pha loãng quyền kiểm soát cổ đông, (2) Lãi vay được khấu trừ thuế (tax savings), (3) Có thể tăng EPS/ROE (đòn bẩy tài chính dương).',
+          'GAAP vs. IFRS: IFRS dùng thuật ngữ "Share Premium" thay cho "Paid-in Capital in Excess of Par", dùng "Reserves" cho các mục ngoài vốn góp, và có "Revaluation Surplus" khi đánh giá lại TSCĐ.'
         ]
       }
     ],
@@ -780,20 +814,31 @@ window.EXTRA_CHAPTERS = [
       {
         name: 'Return on Common Stockholders’ Equity (ROE) & Payout Ratio',
         expr: 'ROE = (Net Income − Preferred Dividends) ÷ Average Common Stockholders’ Equity\nPayout Ratio = Cash Dividends Declared on Common Stock ÷ Net Income',
-        note: 'ROE đo khả năng sinh lời trên mỗi đồng vốn của cổ đông phổ thông.'
+        note: 'Lưu ý: Mua Treasury Stock làm giảm Common Stockholders’ Equity → thường làm TĂNG ROE!'
+      },
+      {
+        name: 'Shares Relationship',
+        expr: 'Authorized Shares ≥ Issued Shares\nOutstanding Shares = Issued Shares − Treasury Shares',
+        note: 'Chỉ Outstanding Shares mới được nhận cổ tức và biểu quyết.'
       }
     ],
     steps: [
       {
-        title: 'Phân biệt 3 mốc cổ phiếu',
-        desc: 'Authorized (được phép phát hành tối đa trong điều lệ) ≥ Issued (đã phát hành) ≥ Outstanding (đang lưu hành = Issued − Treasury).'
+        title: 'Bảng so sánh nhanh: Stock Dividend vs. Stock Split',
+        desc: '• Total Stockholders’ Equity: Cả hai đều KHÔNG ĐỔI!\n• Retained Earnings: Stock Dividend GIẢM; Stock Split KHÔNG ĐỔI.\n• Par Value per share: Stock Dividend KHÔNG ĐỔI; Stock Split GIẢM tỷ lệ nghịch.\n• Journal Entry: Stock Dividend CÓ bút toán; Stock Split KHÔNG có bút toán.'
       }
     ],
     terms: [
       {
-        en: 'Treasury Stock is NOT an Asset',
-        vi: 'Cổ phiếu quỹ là Contra-Equity (giảm Vốn chủ sở hữu), ghi bên Debit khi mua lại.',
-        tip: 'Bẫy trắc nghiệm kinh điển: công ty không thể sở hữu chính mình như một tài sản đầu tư!'
+        en: 'Common Stock Dividends Distributable (App. 11A)',
+        vi: 'KHÔNG phải Liability! Nó là tài khoản thuộc mục Paid-in Capital trong Stockholders’ Equity (vì trả bằng cổ phiếu chứ không trả bằng tiền/tài sản).',
+        tip: 'Bẫy kinh điển của Chương 11!',
+        isTrap: true
+      },
+      {
+        en: 'IFRS: Share Premium = Paid-in Capital in Excess of Par',
+        vi: 'Dưới IFRS, phần thặng dư vốn cổ phần phát hành trên mệnh giá được ghi Credit vào tài khoản "Share Premium".',
+        tip: 'Slide 11-90 có hẳn 1 câu hỏi ôn tập về thuật ngữ này!'
       }
     ]
   }
