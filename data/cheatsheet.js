@@ -1,4 +1,341 @@
 window.CHEATSHEET_DATA = {
+  accountDictionary: [
+    { group: 'Assets (Tài sản)', side: 'Dr', accounts: [
+      { en: 'Cash', vi: 'Tiền mặt / Tiền gửi', use: 'Thu tiền → Dr | Chi tiền → Cr (KHÔNG BAO GIỜ xuất hiện trong Adjusting Entries!)' },
+      { en: 'Accounts Receivable', vi: 'Phải thu khách hàng', use: 'Bán chịu / Dịch vụ chưa xuất hóa đơn → Dr | Khách trả tiền / Trả hàng → Cr' },
+      { en: 'Notes Receivable', vi: 'Thương phiếu phải thu', use: 'Cho vay / nhận giấy nợ có lãi suất → Dr | Khách trả gốc lúc đáo hạn → Cr' },
+      { en: 'Interest Receivable', vi: 'Lãi phải thu dồn tích', use: 'Cuối kỳ trích lãi phải thu trên Notes Receivable → Dr' },
+      { en: 'Inventory', vi: 'Hàng tồn kho (Perpetual)', use: 'Mua hàng, Freight-in, Khách trả hàng (giá vốn) → Dr | Bán hàng (giá vốn), Trả hàng NCC, Chiết khấu mua → Cr' },
+      { en: 'Supplies / Office Supplies', vi: 'Vật tư văn phòng', use: 'Mua vật tư → Dr | Cuối kỳ trích phần đã dùng (Supplies Expense) → Cr' },
+      { en: 'Prepaid Insurance / Prepaid Rent', vi: 'Bảo hiểm / Tiền thuê trả trước', use: 'Trả tiền trước nhiều tháng → Dr | Cuối kỳ trích phần đã hết hạn (expired) → Cr' },
+      { en: 'Land', vi: 'Đất đai (KHÔNG khấu hao)', use: 'Mua đất → Dr | Bán đất (xóa theo GIÁ GỐC) → Cr' },
+      { en: 'Buildings / Equipment / Delivery Truck', vi: 'Nhà cửa / Thiết bị / Xe (TSCĐ)', use: 'Mua TSCĐ → Dr | Bán / Thanh lý (xóa theo GIÁ GỐC ban đầu) → Cr' }
+    ]},
+    { group: 'Contra-Assets (Điều chỉnh giảm Tài sản)', side: 'Cr', accounts: [
+      { en: 'Accumulated Depreciation—[Buildings/Equipment]', vi: 'Khấu hao lũy kế TSCĐ', use: 'Trích khấu hao → Cr | Xóa sổ khi bán hoặc thanh lý tài sản → Dr' },
+      { en: 'Allowance for Doubtful Accounts', vi: 'Dự phòng phải thu khó đòi (Ch 8)', use: 'Lập dự phòng cuối kỳ (Bad Debt Exp) → Cr | Xóa sổ nợ xấu (Write-off) → Dr' }
+    ]},
+    { group: 'Liabilities (Nợ phải trả)', side: 'Cr', accounts: [
+      { en: 'Accounts Payable', vi: 'Phải trả nhà cung cấp', use: 'Mua chịu / Chi phí tiện ích chưa trả → Cr | Trả nợ NCC / Trả lại hàng mua → Dr' },
+      { en: 'Salaries and Wages Payable', vi: 'Lương phải trả nhân viên', use: 'Cuối kỳ lương đã làm chưa phát (earned but unpaid) → Cr' },
+      { en: 'Interest Payable', vi: 'Lãi vay phải trả dồn tích', use: 'Cuối kỳ lãi dồn tích trên Notes/Bonds Payable → Cr' },
+      { en: 'Unearned Rent / Unearned Service Revenue', vi: 'Doanh thu nhận trước', use: 'Khách trả tiền trước → Cr | Cuối kỳ đã cung cấp dịch vụ/cho thuê → Dr' },
+      { en: 'Notes Payable / Bonds Payable', vi: 'Thương phiếu / Trái phiếu phải trả', use: 'Đi vay / phát hành trái phiếu → Cr | Trả nợ gốc → Dr' }
+    ]},
+    { group: 'Stockholders’ Equity & Closing (Vốn CSH & Khóa sổ)', side: 'Cr', accounts: [
+      { en: 'Common Stock / Preferred Stock', vi: 'Cổ phiếu phổ thông / ưu đãi', use: 'Số dư đầu kỳ hoặc phát hành cổ phiếu (theo Par Value) → Cr' },
+      { en: 'Retained Earnings', vi: 'Lợi nhuận giữ lại', use: 'Nhận Net Income từ Income Summary → Cr | Nhận Net Loss hoặc đóng Dividends → Dr' },
+      { en: 'Income Summary', vi: 'Tài khoản trung gian khóa sổ', use: 'Đóng Doanh thu → Cr | Đóng Chi phí & Contra-Revenue → Dr | Cuối cùng đóng về 0 sang Retained Earnings' },
+      { en: 'Dividends / Treasury Stock (Contra-Equity)', vi: 'Cổ tức / Cổ phiếu quỹ (dư Dr!)', use: 'Tăng bên Dr (làm giảm Vốn CSH) — riêng Dividends cuối kỳ đóng sang Retained Earnings' }
+    ]},
+    { group: 'Revenues & Contra-Revenues (Doanh thu & Giảm trừ)', side: 'Cr / Dr', accounts: [
+      { en: 'Sales Revenue / Service Revenue / Rent Revenue', vi: 'Doanh thu bán hàng / dịch vụ / cho thuê', use: 'Normal Cr: Bán hàng / hoàn thành dịch vụ → Cr | Cuối kỳ đóng sổ → Dr' },
+      { en: 'Interest Revenue', vi: 'Doanh thu lãi tài chính', use: 'Normal Cr: Lãi kiếm được từ Notes Receivable → Cr' },
+      { en: 'Sales Returns and Allowances (Contra-Rev)', vi: 'Hàng bán bị trả lại & giảm giá', use: 'Normal Dr! Khách trả hàng / cấp credit memo → Dr | Cuối kỳ đóng sổ → Cr' },
+      { en: 'Sales Discounts (Contra-Rev)', vi: 'Chiết khấu bán hàng', use: 'Normal Dr! Khách trả tiền trong hạn chiết khấu (1/10, 2/10) → Dr | Cuối kỳ đóng sổ → Cr' }
+    ]},
+    { group: 'Expenses, COGS & Disposal Gains/Losses', side: 'Dr', accounts: [
+      { en: 'Cost of Goods Sold (COGS)', vi: 'Giá vốn hàng bán', use: 'Normal Dr: Bán hàng (bút toán 2 theo giá vốn) → Dr | Khách trả hàng (bút toán 2) / Đóng sổ → Cr' },
+      { en: 'Depreciation / Insurance / Rent / Supplies / Salaries / Utilities / Interest / Bad Debt Expense', vi: 'Các tài khoản Chi phí', use: 'Normal Dr: Ghi nhận chi phí phát sinh trong kỳ → Dr | Cuối kỳ đóng vào Income Summary → Cr' },
+      { en: 'Loss on Disposal of Plant Assets', vi: 'Lỗ bán / thanh lý TSCĐ', use: 'Normal Dr: Tiền thu (Proceeds) < Book Value → Dr' },
+      { en: 'Gain on Disposal of Plant Assets', vi: 'Lãi bán TSCĐ (dư Cr!)', use: 'Normal Cr! Tiền thu (Proceeds) > Book Value → Cr' }
+    ]}
+  ],
+
+  entryTemplates: [
+    /* --- PART I: ADJUSTING ENTRIES --- */
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Prepaid',
+      signal: 'Insurance expired / Prepaid rent covers X months',
+      meaning: 'Bảo hiểm hoặc tiền thuê trả trước đã hết hạn dùng trong kỳ',
+      lines: [
+        { side: 'Dr', acct: 'Insurance Expense (hoặc Rent Expense)', amt: 'Phần ĐÃ dùng trong kỳ' },
+        { side: 'Cr', acct: 'Prepaid Insurance (hoặc Prepaid Rent)', amt: 'Phần ĐÃ dùng trong kỳ' }
+      ],
+      note: 'Bẫy: Gặp "expired" ghi thẳng số đó; gặp "unexpired / remaining" lấy (Đầu kỳ − Còn lại). Báo cáo MONTHLY chỉ tính 1 tháng!'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Supplies',
+      signal: 'Physical count revealed $X supplies still on hand',
+      meaning: 'Kiểm kê cuối kỳ còn lại $X vật tư trên tay',
+      lines: [
+        { side: 'Dr', acct: 'Supplies Expense', amt: 'Beg + Purchases − On hand' },
+        { side: 'Cr', acct: 'Supplies (hoặc Office Supplies)', amt: 'Beg + Purchases − On hand' }
+      ],
+      note: 'KHÔNG ghi số $X (on hand) vào bút toán — phải trừ ngược để ra phần ĐÃ tiêu dùng!'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Depreciation',
+      signal: 'Equipment useful life X years / depreciates $Y per year (month)',
+      meaning: 'Trích khấu hao TSCĐ cuối kỳ',
+      lines: [
+        { side: 'Dr', acct: 'Depreciation Expense', amt: 'Khấu hao của kỳ này' },
+        { side: 'Cr', acct: 'Accumulated Depreciation—Equipment (hoặc Buildings)', amt: 'Khấu hao của kỳ này' }
+      ],
+      note: 'TUYỆT ĐỐI KHÔNG Cr. thẳng vào Equipment! Nếu đề là monthly thì chia annual depreciation cho 12.'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Unearned',
+      signal: 'Tenant paid in advance (Unearned Rent / Unearned Service Revenue)',
+      meaning: 'Khách đã trả tiền trước, kỳ này mình đã cung cấp dịch vụ / cho thuê',
+      lines: [
+        { side: 'Dr', acct: 'Unearned Rent Revenue (hoặc Unearned Service Revenue)', amt: 'Phần ĐÃ thực hiện' },
+        { side: 'Cr', acct: 'Rent Revenue (hoặc Service Revenue)', amt: 'Phần ĐÃ thực hiện' }
+      ],
+      note: 'Giảm nợ Unearned (Dr), tăng Doanh thu (Cr).'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Accrued Exp',
+      signal: 'Salaries earned but unpaid / Utilities incurred not paid',
+      meaning: 'Lương hoặc điện nước đã phát sinh trong kỳ nhưng chưa trả tiền',
+      lines: [
+        { side: 'Dr', acct: 'Salaries and Wages Expense (hoặc Utilities Expense)', amt: 'Số chưa trả' },
+        { side: 'Cr', acct: 'Salaries and Wages Payable (hoặc Accounts Payable)', amt: 'Số chưa trả' }
+      ],
+      note: 'Lương tuần 5 ngày (T2–T6) trả thứ 6: đếm số ngày nhân viên ĐÃ làm tính đến cuối tháng × lương 1 ngày (nhớ cộng hết số nhân viên!).'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Accrued Interest Exp',
+      signal: 'Interest accrued on Notes Payable / Bonds Payable',
+      meaning: 'Lãi vay phát sinh tính đến cuối kỳ nhưng chưa trả',
+      lines: [
+        { side: 'Dr', acct: 'Interest Expense', amt: 'Principal × Rate × Months/12' },
+        { side: 'Cr', acct: 'Interest Payable', amt: 'Principal × Rate × Months/12' }
+      ],
+      note: 'Nhân với gốc Note/Bond Payable (KHÔNG nhân với tổng giá mua tài sản nếu có trả trước 1 phần tiền mặt như bài Bill’s Dental!).'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Accrued Rev',
+      signal: 'Services completed but not yet billed / Interest receivable on Note',
+      meaning: 'Đã làm dịch vụ chưa xuất hóa đơn HOẶC có lãi phải thu từ Notes Receivable',
+      lines: [
+        { side: 'Dr', acct: 'Accounts Receivable (hoặc Interest Receivable)', amt: 'Số kiếm được kỳ này' },
+        { side: 'Cr', acct: 'Service Revenue (hoặc Interest Revenue)', amt: 'Số kiếm được kỳ này' }
+      ],
+      note: 'Phân biệt rõ: Notes Receivable → Dr. Interest Receivable / Cr. Interest Revenue.'
+    },
+    {
+      cat: 'Part I',
+      badge: 'Adjusting · Ch 8 Bad Debt',
+      signal: 'Estimated bad debts, X% of sales (Mid Term 2 Q1)',
+      meaning: 'Trích lập dự phòng nợ khó đòi theo % doanh thu',
+      lines: [
+        { side: 'Dr', acct: 'Bad Debt Expense', amt: 'Sales Revenue × X%' },
+        { side: 'Cr', acct: 'Allowance for Doubtful Accounts', amt: 'Sales Revenue × X%' }
+      ],
+      note: 'Với "% of sales": nhân thẳng vào Sales Revenue, KHÔNG trừ số dư cũ của Allowance!'
+    },
+
+    /* --- PART II: MERCHANDISING & CLOSING --- */
+    {
+      cat: 'Part II',
+      badge: 'Buyer · Mua hàng',
+      signal: 'Purchased merchandise on account (terms 1/10, n/30) / for cash',
+      meaning: 'Mua hàng hóa nhập kho (hệ thống Perpetual)',
+      lines: [
+        { side: 'Dr', acct: 'Inventory', amt: 'Giá hóa đơn (chưa trừ CK)' },
+        { side: 'Cr', acct: 'Accounts Payable (nếu mua chịu) / Cash (nếu trả ngay)', amt: 'Giá hóa đơn' }
+      ],
+      note: 'Trong Perpetual KHÔNG dùng tài khoản "Purchases" — mọi thứ liên quan hàng mua ghi thẳng vào Inventory!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Buyer · Phí vận chuyển',
+      signal: 'Paid freight bill for merchandise purchased (FOB shipping point)',
+      meaning: 'Người mua trả tiền cước vận chuyển hàng mua vào (Freight-in)',
+      lines: [
+        { side: 'Dr', acct: 'Inventory', amt: 'Tiền cước' },
+        { side: 'Cr', acct: 'Cash', amt: 'Tiền cước' }
+      ],
+      note: 'Cộng thẳng vào Inventory và KHÔNG bao giờ tính chiết khấu mua hàng trên tiền cước này!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Buyer · Trả hàng NCC',
+      signal: 'Received credit from supplier for returned goods / Cash refund from supplier',
+      meaning: 'Mình trả hàng lỗi lại cho nhà cung cấp',
+      lines: [
+        { side: 'Dr', acct: 'Accounts Payable (nếu mua chịu) / Cash (nếu mua tiền mặt)', amt: 'Giá hàng trả' },
+        { side: 'Cr', acct: 'Inventory', amt: 'Giá hàng trả' }
+      ],
+      note: 'Đọc kỹ: "on cash purchase" → Dr. Cash; "Received credit" → Dr. Accounts Payable.'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Buyer · Trả tiền NCC',
+      signal: 'Paid supplier in full, less discount (trong hạn ≤ 10 ngày)',
+      meaning: 'Thanh toán cho nhà cung cấp trong hạn chiết khấu',
+      lines: [
+        { side: 'Dr', acct: 'Accounts Payable', amt: 'Nợ ròng = Hóa đơn − Trả hàng' },
+        { side: 'Cr', acct: 'Inventory', amt: 'Chiết khấu = Nợ ròng × %' },
+        { side: 'Cr', acct: 'Cash', amt: 'Tiền thực chi = Nợ ròng − CK' }
+      ],
+      note: 'Nếu trả QUÁ hạn (> 10 ngày): bỏ dòng Cr. Inventory, chỉ ghi Dr. Accounts Payable / Cr. Cash nguyên số nợ ròng!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Buyer · Bẫy chi phí kỳ trước',
+      signal: 'Paid cash for operating expenses incurred and recorded in previous period',
+      meaning: 'Chi tiền trả khoản nợ chi phí đã ghi nhận ở kỳ trước (Mock Exam & Mid Term 2!)',
+      lines: [
+        { side: 'Dr', acct: 'Accounts Payable (hoặc Operating Expenses Payable)', amt: 'Số tiền trả' },
+        { side: 'Cr', acct: 'Cash', amt: 'Số tiền trả' }
+      ],
+      note: 'TUYỆT ĐỐI KHÔNG ghi Dr. Operating Expenses vì đã ghi chi phí ở kỳ trước rồi!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Seller · Bán hàng (2 Bút toán!)',
+      signal: 'Sold merchandise on account (hoặc for cash) $A. Cost was $B.',
+      meaning: 'Bán hàng trong Perpetual — BẮT BUỘC viết đủ 2 bút toán!',
+      lines: [
+        { side: 'Dr', acct: 'Accounts Receivable (nếu bán chịu) / Cash (nếu thu ngay)', amt: '$A (Giá bán)' },
+        { side: 'Cr', acct: 'Sales Revenue', amt: '$A (Giá bán)' },
+        { side: 'Dr', acct: 'Cost of Goods Sold', amt: '$B (Giá vốn)' },
+        { side: 'Cr', acct: 'Inventory', amt: '$B (Giá vốn)' }
+      ],
+      note: 'Rất hay quên cặp bút toán 2 (COGS / Inventory) — luôn kiểm tra lại xem đề có cho "The cost was..." không!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Seller · Khách trả hàng (2 Bút toán!)',
+      signal: 'Issued a credit memo to customer / Refund to cash customer $A. Cost $B.',
+      meaning: 'Khách hàng trả lại hàng đã mua — BẮT BUỘC viết đủ 2 bút toán!',
+      lines: [
+        { side: 'Dr', acct: 'Sales Returns and Allowances', amt: '$A (Giá bán hoàn lại)' },
+        { side: 'Cr', acct: 'Accounts Receivable (credit memo) / Cash (cash customer)', amt: '$A' },
+        { side: 'Dr', acct: 'Inventory', amt: '$B (Giá vốn nhập lại)' },
+        { side: 'Cr', acct: 'Cost of Goods Sold', amt: '$B (Giá vốn)' }
+      ],
+      note: 'Không ghi Dr. Sales Revenue — phải dùng tài khoản Contra-Revenue: Sales Returns and Allowances.'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Seller · Thu tiền khách',
+      signal: 'Received payment in full from customer (kiểm tra hạn ≤ 10 ngày!)',
+      meaning: 'Khách trả tiền trong hạn chiết khấu',
+      lines: [
+        { side: 'Dr', acct: 'Cash', amt: 'Nợ ròng − Chiết khấu' },
+        { side: 'Dr', acct: 'Sales Discounts', amt: 'Nợ ròng × % chiết khấu' },
+        { side: 'Cr', acct: 'Accounts Receivable', amt: 'Toàn bộ Nợ ròng còn lại' }
+      ],
+      note: 'Nếu khách trả QUÁ 10 ngày (như Đề Luyện 3 Aug 25): bỏ dòng Sales Discounts, chỉ ghi Dr. Cash / Cr. AR nguyên số nợ ròng!'
+    },
+    {
+      cat: 'Part II',
+      badge: 'Closing Entries (3 Bước cuối kỳ)',
+      signal: 'Journalize closing entries at the end of the month',
+      meaning: 'Khóa các tài khoản tạm thời về 0 qua Income Summary',
+      lines: [
+        { side: 'Dr', acct: 'Sales Revenue  /  Cr. Income Summary', amt: 'Tổng Sales Revenue' },
+        { side: 'Dr', acct: 'Income Summary  /  Cr. Sales R&A, Sales Discounts, COGS, Expenses', amt: 'Tổng các TK tạm dư Dr' },
+        { side: 'Dr', acct: 'Income Summary  /  Cr. Retained Earnings (nếu Net Income > 0)', amt: 'Net Income' }
+      ],
+      note: 'Nếu có Dividends thì thêm Bước 4: Dr. Retained Earnings / Cr. Dividends. KHÔNG khóa Cash, AR, Inventory, AP, Common Stock!'
+    },
+
+    /* --- PART IV: PLANT ASSETS --- */
+    {
+      cat: 'Part IV',
+      badge: 'Plant Asset · Mua mới',
+      signal: 'Purchased land / equipment / building for $X cash',
+      meaning: 'Mua tài sản cố định bằng tiền mặt',
+      lines: [
+        { side: 'Dr', acct: 'Land / Equipment / Buildings', amt: '$X (Nguyên giá)' },
+        { side: 'Cr', acct: 'Cash', amt: '$X' }
+      ],
+      note: 'Nếu trả 1 phần tiền mặt + ký Note Payable thì Cr. Cash và Cr. Notes Payable.'
+    },
+    {
+      cat: 'Part IV',
+      badge: 'Plant Asset · Bán Đất (Land)',
+      signal: 'Sold land costing $C for $P cash',
+      meaning: 'Bán đất (Land KHÔNG có khấu hao nên không cần Update Dep)',
+      lines: [
+        { side: 'Dr', acct: 'Cash', amt: '$P (Tiền thu)' },
+        { side: 'Dr', acct: 'Loss on Disposal of Plant Assets (nếu $P < $C)', amt: '$C − $P' },
+        { side: 'Cr', acct: 'Land', amt: '$C (Giá gốc đất)' },
+        { side: 'Cr', acct: 'Gain on Disposal of Plant Assets (nếu $P > $C)', amt: '$P − $C' }
+      ],
+      note: 'Chỉ xuất hiện 1 trong 2 dòng Gain hoặc Loss tùy $P lớn hơn hay nhỏ hơn $C.'
+    },
+    {
+      cat: 'Part IV',
+      badge: 'Plant Asset · Bán Thiết bị (LUÔN 2 BƯỚC!)',
+      signal: 'Sold equipment costing $C (bought Jan 1, YYYY) for $P on May 1',
+      meaning: 'Bán TSCĐ có khấu hao giữa năm — Bắt buộc Update Dep trước, Xóa sổ sau!',
+      lines: [
+        { side: 'Dr', acct: '[Bước 1] Depreciation Expense  /  Cr. Accum. Dep—Equipment', amt: 'Khấu hao từ 1/1 → ngày bán' },
+        { side: 'Dr', acct: '[Bước 2] Cash', amt: '$P (Tiền thu)' },
+        { side: 'Dr', acct: '[Bước 2] Accumulated Depreciation—Equipment', amt: 'Tổng Accum Dep (cũ + mới)' },
+        { side: 'Dr', acct: '[Bước 2] Loss on Disposal (nếu $P < BV)', amt: 'BV − $P' },
+        { side: 'Cr', acct: '[Bước 2] Equipment', amt: '$C (Nguyên giá gốc)' },
+        { side: 'Cr', acct: '[Bước 2] Gain on Disposal (nếu $P > BV)', amt: '$P − BV' }
+      ],
+      note: 'Book Value (BV) = $C − Tổng Accum Dep (đã cộng Bước 1). Luôn kiểm tra tổng Dr == tổng Cr!'
+    },
+    {
+      cat: 'Part IV',
+      badge: 'Plant Asset · Thanh lý (Retirement)',
+      signal: 'Retired equipment costing $C (No salvage value received)',
+      meaning: 'Loại bỏ TSCĐ không thu được đồng tiền mặt nào ($P = $0)',
+      lines: [
+        { side: 'Dr', acct: '[Bước 1 nếu còn khấu hao] Depreciation Expense  /  Cr. Accum. Dep—Equipment', amt: 'Khấu hao năm nay' },
+        { side: 'Dr', acct: '[Bước 2] Accumulated Depreciation—Equipment', amt: 'Tổng Accum Dep' },
+        { side: 'Dr', acct: '[Bước 2 nếu BV > 0] Loss on Disposal of Plant Assets', amt: 'Book Value còn lại' },
+        { side: 'Cr', acct: '[Bước 2] Equipment', amt: '$C (Nguyên giá gốc)' }
+      ],
+      note: 'Nếu đã khấu hao đủ 100% (BV = $0 như Tokyo & Pie Corp Dec 31) thì KHÔNG có dòng Loss — chỉ Dr. Accum Dep / Cr. Equipment!'
+    },
+
+    /* --- BỔ SUNG CH 8, 10, 11 --- */
+    {
+      cat: 'Ch 8–11',
+      badge: 'Ch 8 · Write-off & Recovery',
+      signal: 'Write off uncollectible account / Recovery of previously written-off account',
+      meaning: 'Xóa sổ nợ xấu thực tế và thu hồi lại nợ đã xóa',
+      lines: [
+        { side: 'Dr', acct: '[Write-off] Allowance for Doubtful Accounts  /  Cr. Accounts Receivable', amt: 'Số nợ xóa' },
+        { side: 'Dr', acct: '[Recovery 1] Accounts Receivable  /  Cr. Allowance for Doubtful Accounts', amt: 'Số thu hồi' },
+        { side: 'Dr', acct: '[Recovery 2] Cash  /  Cr. Accounts Receivable', amt: 'Số thu hồi' }
+      ],
+      note: 'Bút toán Write-off KHÔNG dùng Bad Debt Expense!'
+    },
+    {
+      cat: 'Ch 8–11',
+      badge: 'Ch 10 · Bonds Payable',
+      signal: 'Issued bonds at face value (100) / discount (<100) / premium (>100)',
+      meaning: 'Phát hành trái phiếu ngang giá / chiết khấu / phụ trội',
+      lines: [
+        { side: 'Dr', acct: 'Cash', amt: 'Tiền thu (= Mệnh giá × % giá phát hành)' },
+        { side: 'Dr', acct: 'Discount on Bonds Payable (nếu giá < 100)', amt: 'Chênh lệch chiết khấu' },
+        { side: 'Cr', acct: 'Bonds Payable', amt: 'Mệnh giá (Face Value)' },
+        { side: 'Cr', acct: 'Premium on Bonds Payable (nếu giá > 100)', amt: 'Chênh lệch phụ trội' }
+      ],
+      note: 'Dưới IFRS: không tách Discount/Premium, ghi thẳng giá ròng vào Bonds Payable.'
+    },
+    {
+      cat: 'Ch 8–11',
+      badge: 'Ch 11 · Stock & Treasury Stock',
+      signal: 'Issued par-value common stock above par / Purchased treasury stock',
+      meaning: 'Phát hành cổ phiếu phổ thông trên mệnh giá & Mua cổ phiếu quỹ',
+      lines: [
+        { side: 'Dr', acct: '[Issue] Cash', amt: 'Shares × Issue Price' },
+        { side: 'Cr', acct: '[Issue] Common Stock', amt: 'Shares × Par Value' },
+        { side: 'Cr', acct: '[Issue] Paid-in Capital in Excess of Par—Common Stock', amt: 'Phần chênh lệch' },
+        { side: 'Dr', acct: '[Treasury] Treasury Stock  /  Cr. Cash', amt: 'Shares × Purchase Cost' }
+      ],
+      note: 'Treasury Stock là Contra-Equity (ghi Dr khi mua), KHÔNG phải tài sản!'
+    }
+  ],
+
   playbook: [
     {
       part: 'Part I — Adjusting Entries (20đ)',
