@@ -9,7 +9,7 @@
     selectedChapterExtra: window.EXTRA_CHAPTERS[0].id,
     selectedOrigExam: window.ORIGINAL_EXAMS[0].id,
     selectedPracExam: window.PRACTICE_EXAMS[0].id,
-    cheatSub: 'playbook',
+    cheatSub: 'templates',
     searchQuery: '',
     chapterFilter: 'ALL',
     theme: 'light',
@@ -244,7 +244,79 @@
     const chF = state.chapterFilter;
 
     let bodyHtml = '';
-    if (state.cheatSub === 'playbook') {
+    if (state.cheatSub === 'templates') {
+      const cats = ['ALL', 'Part I', 'Part II', 'Part IV', 'Ch 8–11'];
+      const filtered = cs.entryTemplates.filter(t => {
+        const matchCat = chF === 'ALL' || t.cat === chF;
+        const text = (t.badge + ' ' + t.signal + ' ' + t.meaning + ' ' + t.note + ' ' + t.lines.map(l => l.acct).join(' ')).toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+      bodyHtml = `
+        <div class="search-row">
+          <input type="text" class="search-input" id="csSearchInput" placeholder="Gõ tình huống trong đề (VD: trả hàng, freight, discount, retired, sold, supplies, unpaid...)" value="${esc(state.searchQuery)}" />
+        </div>
+        <div class="pill-bar">
+          ${cats.map(c => `<button class="pill-btn ${chF === c ? 'active' : ''}" data-ch-filter="${c}">${c === 'ALL' ? 'Tất cả tình huống' : c}</button>`).join('')}
+        </div>
+        <div class="grid-2">
+          ${filtered.map(t => `
+            <div class="card" style="margin-bottom:0; padding:16px 18px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <span class="badge badge-blue">${esc(t.cat)} · ${esc(t.badge)}</span>
+              </div>
+              <div style="font-weight:800; font-size:14.2px; color:var(--primary); margin-bottom:3px;">📌 Đề ghi: “${esc(t.signal)}”</div>
+              <div style="font-size:13.3px; color:var(--text-muted); margin-bottom:10px;">${esc(t.meaning)}</div>
+              <div class="table-wrap" style="margin:0 0 10px;">
+                <table class="acct-table" style="font-size:13px;">
+                  <tbody>
+                    ${t.lines.map(l => `
+                      <tr>
+                        <td style="width:46px; font-weight:800; color:${l.side === 'Dr' ? 'var(--primary)' : 'var(--emerald)'};">${esc(l.side)}.</td>
+                        <td class="${l.side === 'Cr' ? 'credit-indent' : ''}" style="font-weight:600;">${esc(l.acct)}</td>
+                        <td class="num" style="font-size:12px; color:var(--text-muted);">${esc(l.amt)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${t.note ? `<div class="term-tip"><strong>Lưu ý:</strong> ${esc(t.note)}</div>` : ''}
+            </div>
+          `).join('') || '<p>Không tìm thấy tình huống phù hợp.</p>'}
+        </div>
+      `;
+    } else if (state.cheatSub === 'accounts') {
+      const filteredGroups = cs.accountDictionary.map(g => ({
+        ...g,
+        accounts: g.accounts.filter(a => !q || (a.en + ' ' + a.vi + ' ' + a.use + ' ' + g.group).toLowerCase().includes(q))
+      })).filter(g => g.accounts.length > 0);
+      bodyHtml = `
+        <div class="search-row">
+          <input type="text" class="search-input" id="csSearchInput" placeholder="Tìm tên tài khoản (VD: Inventory, Accumulated, Unearned, Allowance, Payable, Gain...)" value="${esc(state.searchQuery)}" />
+        </div>
+        ${filteredGroups.map(g => `
+          <div class="card" style="padding:18px 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 class="card-title" style="font-size:16px;">${esc(g.group)}</h3>
+              <span class="badge ${g.side.startsWith('Dr') ? 'badge-blue' : 'badge-green'}">Normal Balance: ${esc(g.side)}</span>
+            </div>
+            <div class="table-wrap" style="margin:0;">
+              <table class="acct-table">
+                <thead><tr><th style="width:28%;">Tên Tài Khoản (English)</th><th style="width:24%;">Nghĩa Tiếng Việt</th><th>Khi nào ghi Dr / Cr vào sổ?</th></tr></thead>
+                <tbody>
+                  ${g.accounts.map(a => `
+                    <tr>
+                      <td><strong style="font-family:var(--font-mono); color:var(--primary); font-size:13.2px;">${esc(a.en)}</strong></td>
+                      <td>${esc(a.vi)}</td>
+                      <td style="font-size:13.3px; color:var(--text-muted);">${esc(a.use)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `).join('') || '<p>Không tìm thấy tài khoản phù hợp.</p>'}
+      `;
+    } else if (state.cheatSub === 'playbook') {
       bodyHtml = `
         <div class="grid-2">
           ${cs.playbook.map((p, i) => `
@@ -326,6 +398,8 @@
         </div>
       </section>
       <div class="pill-bar">
+        <button class="pill-btn ${state.cheatSub === 'templates' ? 'active' : ''}" data-cheat-sub="templates">✍️ Gặp Gì Viết Nấy (${cs.entryTemplates.length} mẫu sổ)</button>
+        <button class="pill-btn ${state.cheatSub === 'accounts' ? 'active' : ''}" data-cheat-sub="accounts">📖 Bảng Tên Tài Khoản Chuẩn</button>
         <button class="pill-btn ${state.cheatSub === 'playbook' ? 'active' : ''}" data-cheat-sub="playbook">🧭 Chiến Thuật 4 Phần (90 phút)</button>
         <button class="pill-btn ${state.cheatSub === 'formulas' ? 'active' : ''}" data-cheat-sub="formulas">📐 Kho Công Thức (${cs.formulas.length})</button>
         <button class="pill-btn ${state.cheatSub === 'glossary' ? 'active' : ''}" data-cheat-sub="glossary">🚨 Từ Ngữ Đặc Biệt & Bẫy (${cs.glossary.length})</button>
