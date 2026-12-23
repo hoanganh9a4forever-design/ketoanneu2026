@@ -176,6 +176,7 @@
         <div class="card-header">
           <div>
             <span class="badge ${isExtra ? 'badge-violet' : 'badge-blue'}">${esc(ch.code)} · ${esc(ch.examPart)}</span>
+            ${ch.syllabusRef ? `<span class="badge badge-green" style="margin-left:6px;">📘 ${esc(ch.syllabusRef)}</span>` : ''}
             <h3 class="card-title" style="margin-top:6px;">${esc(ch.title)}</h3>
             <p class="card-sub">${esc(ch.subtitle)}</p>
           </div>
@@ -267,7 +268,7 @@
         </div>
       `;
     } else if (state.cheatSub === 'formulas') {
-      const chapters = ['ALL', 'Ch 3', 'Ch 4', 'Ch 5', 'Ch 6', 'Ch 8', 'Ch 9'];
+      const chapters = ['ALL', 'Ch 3', 'Ch 4', 'Ch 5', 'Ch 6', 'Ch 8', 'Ch 9', 'Ch 10', 'Ch 11'];
       const filtered = cs.formulas.filter(f => {
         const matchCh = chF === 'ALL' || f.ch === chF;
         const matchQ = !q || (f.name + ' ' + f.expr + ' ' + f.note + ' ' + f.ch).toLowerCase().includes(q);
