@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACCT 211 — Financial Accounting Study & Exam Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">A1</div>
+        <div class="brand-text">
+          <h1>ACCT 211 — Financial Accounting</h1>
+          <p>NEU Final Exam Prep · Bilingual Interactive Study Hub</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main sections">
+        <button class="nav-btn active" data-tab="core">
+          <span class="nav-ico">🎯</span>
+          <span>Trọng Tâm Thi</span>
+        </button>
+        <button class="nav-btn" data-tab="extra">
+          <span class="nav-ico">📚</span>
+          <span>Đọc Thêm (Full)</span>
+        </button>
+        <button class="nav-btn" data-tab="cheatsheet">
+          <span class="nav-ico">🧮</span>
+          <span>Công Thức & Bẫy</span>
+        </button>
+        <button class="nav-btn" data-tab="orig-exams">
+          <span class="nav-ico">📝</span>
+          <span>3 Đề Gốc</span>
+        </button>
+        <button class="nav-btn" data-tab="prac-exams">
+          <span class="nav-ico">🏋️</span>
+          <span>3 Đề Luyện Thêm</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" id="progressPill" title="Tiến độ ôn tập của bạn">
+          <span class="dot"></span>
+          <span id="progressText">0/0 xong</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng / Tối" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hint-banner" id="hintBanner">
+    <div class="hint-banner-inner">
+      <span>💡 <strong>Mẹo dùng web:</strong> Trong mọi bảng giải bài (Journal Entry, T-Account, Trial Balance, FIFO/LIFO, Bảng Khấu Hao, Balance Sheet), <strong>hãy bấm trực tiếp vào bất kỳ ô/dòng nào có viền chấm xanh</strong> để xem giải thích chi tiết tại sao lại viết như vậy!</span>
+      <button class="hint-close" id="closeHintBtn" aria-label="Đóng thông báo">✕</button>
+    </div>
+  </div>
+
+  <main class="container" id="appRoot">
+    <!-- Dynamic content injected by app.js -->
+  </main>
+
+  <!-- Interactive Click-to-Explain Inspector Drawer -->
+  <div class="inspector-backdrop" id="inspectorBackdrop"></div>
+  <aside class="inspector-drawer" id="inspectorDrawer" aria-hidden="true">
+    <div class="inspector-header">
+      <div>
+        <span class="inspector-badge" id="inspBadge">Giải thích chi tiết</span>
+        <h3 id="inspTitle">Chọn một ô trong bảng</h3>
+      </div>
+      <button class="inspector-close" id="inspClose" aria-label="Đóng khung giải thích">✕</button>
+    </div>
+    <div class="inspector-body" id="inspBody">
+      <!-- Populated dynamically when user clicks any cell/row -->
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>ACCT 211 Introductory Financial Accounting · Based on Kimmel, Weygandt, Kieso (8e) & NEU Exam Formats</p>
+      <button class="text-btn" id="resetProgressBtn">Đặt lại tiến độ ôn tập</button>
+    </div>
+  </footer>
+
+  <script src="data/chapters.js"></script>
+  <script src="data/cheatsheet.js"></script>
+  <script src="data/exams_original.js"></script>
+  <script src="data/exams_practice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
